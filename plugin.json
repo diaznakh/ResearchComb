@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "researchcomb",
-  "version": "0.5.23",
+  "version": "0.6.0",
   "description": "Search indexes, verify claims against sources, and produce evidence-backed research documents.",
   "repository": "https://github.com/diaznakh/ResearchComb",
   "license": "MIT",

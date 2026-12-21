@@ -274,6 +274,31 @@ class EvidenceSchemaTests(unittest.TestCase):
         del record["searches"][0]["fallback"]
         self.assert_invalid(record)
 
+    def test_out_of_scope_and_method_api_are_schema_valid(self):
+        record = {
+            "question": "q",
+            "sources": [],
+            "claims": [],
+            "searches": [{
+                "source": "bioRxiv",
+                "direct": {
+                    "outcome": "out_of_scope",
+                    "url": "https://www.biorxiv.org/",
+                    "reason": "Physical chemistry topic; preprint server is a poor fit",
+                },
+            }, {
+                "source": "Crossref",
+                "method": "api",
+                "direct": {"outcome": "searched", "url": "https://api.crossref.org/works?query=test"},
+            }],
+        }
+        self.assert_valid(record)
+        record["searches"][0]["direct"].pop("reason")
+        self.assert_invalid(record)
+        record["searches"][0]["direct"]["reason"] = "poor fit"
+        record["searches"][1]["method"] = "browser"
+        self.assert_invalid(record)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -15,11 +15,12 @@ and `OUTPUT`. Use the current skill files, including supporting references. Save
 deliverables in the named case directory. Use a fresh conversation for independent
 cases; the manuscript deliberately reuses the survey artifacts.
 
-The other seven focused cases and the general skill's discovery/routing case are
+The other focused cases and the general skill's discovery/routing case are
 specified in [remaining cases](remaining_cases.md). The one-request `comb-paper`
-case is below. Together they exercise all twelve research workflows and the
-general skill. Each workflow receives a representative behavioral case; this is
-not exhaustive coverage of every input or host condition.
+case is below. Together they exercise all eleven research workflows (the general
+skill plus the ten focused `comb-*` research commands). Each workflow receives a
+representative behavioral case; this is not exhaustive coverage of every input or
+host condition.
 
 ## Survey
 

@@ -42,11 +42,11 @@ fixture facts and constraints.
 
 The native logs show the four actual Python benchmark commands for the cycle and
 reproduction cases. These were executed tests rather than written run plans.
-The general `researchcomb` skill also passed discovery of all thirteen workflow skills and
+The general `researchcomb` skill also passed discovery of all eleven research workflows and
 routing of citation, comparison, reproduction, and writing requests.
 
 At the time of this run, coverage included one passing representative behavioral
-case for **all thirteen workflow skills**, plus the general discovery/routing case. This covers the tested
+case for **all eleven research workflows**, plus the general discovery/routing case. This covers the tested
 inputs and constraints, not every possible research task. The seven added cases
 are local synthetic tests; the original survey and citation check used real public
 paper sources. Antigravity behavioral coverage remains unavailable as noted below.
@@ -60,7 +60,7 @@ code mismatches and two citation errors remain required findings.
 ## Search source checks — 8 October 2026
 
 Version 0.5.3 adds a shared browser search guide for Google Scholar and ResearchGate.
-All thirteen workflow skills reach it through the existing evidence reference. Local links,
+All eleven research workflows reach it through the existing evidence reference. Local links,
 skill metadata, and all sixteen checker unit tests passed.
 
 A live lookup for "Attention Is All You Need" could not fetch either service's

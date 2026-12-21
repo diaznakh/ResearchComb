@@ -7,12 +7,28 @@ and this project uses three-part version numbers of the form `major.minor.patch`
 as stored in `plugin.json` and `skills/researchcomb/VERSION`.
 
 Entries below are taken from git history and the GitHub Releases for tags
-`v0.5.21`, `v0.5.22`, and `v0.5.23`. Dates are the annotated-tag dates.
+`v0.5.21`, `v0.5.22`, `v0.5.23`, and `v0.6.0`. Dates are the annotated-tag dates.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-21
+
 ### Added
 
+- Bounded retries with exponential backoff in `safe_fetch.py` for HTTP 429 and
+  transient 5xx responses, honouring `Retry-After` when present.
+- Dual-stack DNS address fallback on connection failure; `Accept` header and
+  repository contact info in the User-Agent.
+- `out_of_scope` direct-search outcome and optional search `method: api` in the
+  evidence schema and `check_completion.py`, aligned with the search guide.
+- CI matrix across `ubuntu-latest`, `windows-latest`, and `macos-latest` with
+  Python 3.11 and 3.12.
+- Consistency tests for skill inventory, search vocabulary, and version pins;
+  unit tests for UTF-8 reading, fetch retries, address fallback, and cache
+  resilience.
+- README install paths for Cursor and Claude Code (`.claude/skills/`), a
+  which-command mapping table, and a **v0.7.0** removal target for deprecated
+  aliases.
 - Opt-in on-disk cache for `safe_fetch.py` (`--cache` / `RESEARCHCOMB_CACHE=1`), stored under
   `$XDG_CACHE_HOME/researchcomb` (or `~/.cache/researchcomb`; `%LOCALAPPDATA%\researchcomb` on
   Windows), keyed by the final validated URL after redirects, with a 24-hour TTL.
@@ -21,7 +37,6 @@ Entries below are taken from git history and the GitHub Releases for tags
   when `--allow-private` is on. Error responses, HTTP 429, non-2xx, and `Cache-Control: no-store`
   are not stored.
 - CI installs pinned `jsonschema==4.26.0` so the evidence-schema cross-check runs on GitHub Actions.
-
 - Keep a Changelog covering tags `v0.5.21`, `v0.5.22`, and `v0.5.23` from git
   history and the GitHub Releases for those tags.
 - Live GitHub Actions status badge for `.github/workflows/test.yml` in the README
@@ -38,22 +53,33 @@ Entries below are taken from git history and the GitHub Releases for tags
 
 ### Changed
 
+- `check_completion.py` and tests read text with `encoding="utf-8-sig"` so
+  non-ASCII drafts do not fail on Windows `cp1252`.
+- `RESEARCHCOMB_CACHE_TTL` / `RESEARCHCOMB_CACHE_MAX_BYTES` parse fail-safe;
+  `evict_cache` removes corrupt and orphaned cache entries.
+- Search guide uses `comb-sweep` (not `comb-survey`); Windows notes for `python` /
+  `py -3`; `comb-update` uses `curl.exe` / PowerShell-safe fetch.
+- Stale workflow counts in `tests/README.md`, `tests/RESULTS.md`, and
+  `tests/remaining_cases.md` updated to eleven research workflows.
+- README install typo ("researchcomb and all" duplicated) fixed; install pin and
+  version files set to `0.6.0` / `v0.6.0`.
 - Rename focused workflows to the comb metaphor and fold similar commands:
   add `comb-part`, `comb-snag`, `comb-sweep`, and `comb-weave`; merge
   `comb-blueprint` and `comb-rerun` into `comb-trace`; keep `comb-align`,
   `comb-blueprint`, `comb-critique`, `comb-manuscript`, `comb-rerun`, and
   `comb-survey` as deprecated aliases. Result is eleven workflows plus six
   aliases ([#8](https://github.com/diaznakh/ResearchComb/pull/8)).
-- Pin README install instructions to ResearchComb `v0.5.23` at commit
-  `c43d1dcaef4d930c463fe51ab31ae60a1999fc73` ([#4](https://github.com/diaznakh/ResearchComb/pull/4)).
 - Reframe `comb-paper` for academic integrity: remind users to check institutional
-  policy, refuse producing a finished coursework essay for submission, and append
+  policy, stop producing a finished coursework essay for submission, and append
   an `## AI Assistance Disclosure` section ([#5](https://github.com/diaznakh/ResearchComb/pull/5),
   [#6](https://github.com/diaznakh/ResearchComb/pull/6)).
 - Rewrite focused-workflow descriptions in ResearchComb's own voice
   ([#7](https://github.com/diaznakh/ResearchComb/pull/7)).
-- Update the README local-checker count to 32 after adding a disclosure word-count
-  test ([#6](https://github.com/diaznakh/ResearchComb/pull/6)).
+
+### Fixed
+
+- Schema/`check_completion.py` rejection of guide-recommended `out_of_scope` and
+  `method: api` search fields.
 
 ## [0.5.23] - 2026-10-11
 
@@ -167,7 +193,8 @@ GitHub Release: [ResearchComb v0.5.21](https://github.com/diaznakh/ResearchComb/
 - Version set to `0.5.21` in `plugin.json` and `skills/researchcomb/VERSION`.
 - README install pin updated to `v0.5.21`.
 
-[Unreleased]: https://github.com/diaznakh/ResearchComb/compare/v0.5.23...HEAD
+[Unreleased]: https://github.com/diaznakh/ResearchComb/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/diaznakh/ResearchComb/compare/v0.5.23...v0.6.0
 [0.5.23]: https://github.com/diaznakh/ResearchComb/compare/v0.5.22...v0.5.23
 [0.5.22]: https://github.com/diaznakh/ResearchComb/compare/v0.5.21...v0.5.22
 [0.5.21]: https://github.com/diaznakh/ResearchComb/compare/v0.5.20...v0.5.21
