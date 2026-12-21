@@ -5,7 +5,7 @@
 <h1 align="center">ResearchComb</h1>
 
 <p align="center"><strong>Find the paper. Follow the evidence.</strong></p>
-<p align="center">Research workflows for Codex and Antigravity, right inside your AI chat.</p>
+<p align="center">Research workflows for Codex, Cursor, Claude Code, and Antigravity, right inside your AI chat.</p>
 
 <p align="center">
   <img src="assets/badges.svg" alt="Supports Codex and Antigravity; eleven commands plus deprecated aliases; MIT licensed" width="366" height="28">
@@ -31,23 +31,24 @@ ResearchComb helps your AI assistant find literature, connect findings, inspect 
 
 ### 1. Ask your AI to install it
 
-Paste this into Codex or Antigravity with GitHub and local file access:
+Paste this into Codex, Cursor, Claude Code, or Antigravity with GitHub and local file access:
 
 ```text
-Install ResearchComb version v0.5.23 at commit
-c43d1dcaef4d930c463fe51ab31ae60a1999fc73 from
+Install ResearchComb version v0.6.0 at commit
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa from
 https://github.com/diaznakh/ResearchComb for my account.
 Check out that exact commit before copying or installing.
 Use your native plugin installer if it accepts this
 GitHub repository; otherwise copy every complete skill
 folder under skills/, including supporting files, into
-your user skills directory. Confirm researchcomb and all
-researchcomb and all eleven comb-* commands are available (plus
-deprecated aliases). Do not execute
-repository code during installation.
+your user skills directory. Install skill folders side by
+side (relative ../ links between skills). Confirm
+researchcomb and all eleven comb-* commands are available
+(plus deprecated aliases). Do not execute repository code
+during installation.
 ```
 
-The host may ask for its normal approval to fetch GitHub or write to its skills directory. Use the instruction above to request installation; a bare link may only open the repository.
+The host may ask for its normal approval to fetch GitHub or write to its skills directory. Use the instruction above to request installation; a bare link may only open the repository. Skill folders must be installed side by side because focused skills reference shared files with relative `../` paths.
 
 ### 2. Start a new chat and give it a task
 
@@ -59,7 +60,7 @@ studies, synthesize findings, check citations, and save
 paper.md with evidence.json and checks.md for me to revise.
 ```
 
-In **Codex**, type `$` and select a skill. In **Antigravity**, use its `/comb-*` slash command. Plain-language requests such as “Use comb-check to…” work in either host. A plugin may display the ResearchComb namespace with the skill name.
+In **Codex**, type `$` and select a skill. In **Antigravity**, use its `/comb-*` slash command. In **Cursor** and **Claude Code**, skills under `.claude/skills/` or the user skills directory are picked up from `SKILL.md` frontmatter (`name`, `description`). Plain-language requests such as “Use comb-check to…” work in each host. A plugin may display the ResearchComb namespace with the skill name.
 
 ### Install manually
 
@@ -69,11 +70,39 @@ In **Codex**, type `$` and select a skill. In **Antigravity**, use its `/comb-*`
 Register the GitHub source and install the plugin:
 
 ```sh
-codex plugin marketplace add https://github.com/diaznakh/ResearchComb.git --ref c43d1dcaef4d930c463fe51ab31ae60a1999fc73
+codex plugin marketplace add https://github.com/diaznakh/ResearchComb.git --ref aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 codex plugin add researchcomb@researchcomb
 ```
 
 Start a new chat after installation. If plugins are unavailable in your Codex surface, ask `$skill-installer` to install every complete folder under `skills/` from the pinned commit above.
+
+</details>
+
+<details>
+<summary><strong>Cursor — project or user skills</strong></summary>
+
+Copy every complete folder under `skills/` (names and supporting files preserved, folders side by side) into one of:
+
+| Scope | Location |
+| --- | --- |
+| This project | `<project-root>/.cursor/skills/` or `<project-root>/.claude/skills/` |
+| All projects | `~/.cursor/skills/` or `~/.claude/skills/` |
+
+Each folder needs its `SKILL.md` with YAML frontmatter (`name`, `description`). Restart or start a new agent chat after copying. Use the pinned commit in the install prompt above for a verifiable install.
+
+</details>
+
+<details>
+<summary><strong>Claude Code — project or user skills</strong></summary>
+
+Copy every complete folder under `skills/` side by side into:
+
+| Scope | Location |
+| --- | --- |
+| This project | `<project-root>/.claude/skills/` |
+| All projects | `~/.claude/skills/` |
+
+Claude Code reads the same `SKILL.md` frontmatter (`name`, `description`). Keep relative links intact by installing the full set together. Prefer the pinned release commit from the install prompt.
 
 </details>
 
@@ -104,7 +133,7 @@ codex plugin marketplace add https://github.com/diaznakh/ResearchComb.git --ref 
 codex plugin add researchcomb@researchcomb
 ```
 
-For copied Antigravity skills, replace the ResearchComb folders with the complete versions from the verified release commit's `skills/`. Preserve unrelated skills. Start a new chat after updating.
+For copied Cursor, Claude Code, or Antigravity skills, replace the ResearchComb folders with the complete versions from the verified release commit's `skills/`. Preserve unrelated skills. Start a new chat after updating.
 
 </details>
 
@@ -130,7 +159,18 @@ Use [`researchcomb`](skills/researchcomb/SKILL.md) for a task spanning several s
 | Try measured improvements | [`/comb-cycle`](skills/comb-cycle/SKILL.md) | [Experimental] An attempt ledger showing which changes improved the metric and which didn't |
 | Check for an update | [`/comb-update`](skills/comb-update/SKILL.md) | Current and available versions with the appropriate update command |
 
-**Deprecated workflow names** (aliases that redirect to the new names, scheduled for removal): `/comb-survey` (use `/comb-sweep`), `/comb-align` (use `/comb-part`), `/comb-critique` (use `/comb-snag`), `/comb-manuscript` (use `/comb-weave`), `/comb-blueprint` and `/comb-rerun` (both now part of `/comb-trace`).
+**Deprecated workflow names** (aliases that redirect to the new names; scheduled for removal in **v0.7.0**): `/comb-survey` (use `/comb-sweep`), `/comb-align` (use `/comb-part`), `/comb-critique` (use `/comb-snag`), `/comb-manuscript` (use `/comb-weave`), `/comb-blueprint` and `/comb-rerun` (both now part of `/comb-trace`).
+
+### Which command?
+
+| Old name | Use instead |
+| --- | --- |
+| `/comb-survey` | `/comb-sweep` |
+| `/comb-align` | `/comb-part` |
+| `/comb-critique` | `/comb-snag` |
+| `/comb-manuscript` | `/comb-weave` |
+| `/comb-blueprint` | `/comb-trace` (implementation planning) |
+| `/comb-rerun` | `/comb-trace` (reproduction) |
 
 ## From a topic to a research paper
 
@@ -400,7 +440,7 @@ Earlier cases were recorded on **8 October 2026**, using native Codex runs and t
 | Earlier focused workflow cases | **11 / 11 passed** |
 | One-request `/comb-paper` case | **567 measured body words** within the requested 400–600 range; source IDs and critique and verification records preserved |
 | Earlier general command discovery and routing | **Passed** — eleven workflow skills discovered and routed correctly |
-| Local checker tests | **52 tests** (27 safe_fetch, 9 completion_gate, 4 check_results, 3 update_packaging, 9 evidence_schema; CI installs jsonschema==4.26.0) |
+| Local checker tests | **64 tests** (33 safe_fetch, 11 completion_gate, 4 check_results, 3 update_packaging, 10 evidence_schema, 4 docs_consistency; CI installs jsonschema==4.26.0) |
 | Long manuscript case | **6,201 measured body words**, within the requested range |
 | Experiment loop | Improvement kept, regression rejected, two-trial budget respected |
 | Reproduction case | A mismatched claimed result correctly reported as not reproduced |

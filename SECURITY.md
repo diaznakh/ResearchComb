@@ -16,9 +16,9 @@ We will make our best effort to respond promptly and will work with you to coord
 
 | Version | Supported |
 | ------- | --------- |
-| 0.5.23  | ✅ Yes    |
-| 0.5.22  | ❌ No     |
-| < 0.5.22| ❌ No     |
+| 0.6.0   | ✅ Yes    |
+| 0.5.23  | ❌ No     |
+| < 0.5.23| ❌ No     |
 
 Only the latest version receives security updates. Please upgrade to the most recent release.
 

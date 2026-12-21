@@ -30,7 +30,7 @@ body:
     attributes:
       label: Version
       description: Installed version from `plugin.json` or `skills/researchcomb/VERSION`. Include the git tag or commit if you know it.
-      placeholder: v0.5.23
+      placeholder: v0.6.0
     validations:
       required: true
   - type: textarea
