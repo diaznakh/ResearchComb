@@ -11,6 +11,16 @@ Entries below are taken from git history and the GitHub Releases for tags
 
 ## [Unreleased]
 
+### Added
+
+- Interactive HumanTouch-retinted components on the static `docs/` product site:
+  full-page warm-gold dither background (light ivory / dark charcoal themes),
+  citation/skill hover cards, hero text reveal and metric count-ups, warm-gold
+  spotlight cards, install code morph, terminal replay with verification
+  trace, skills file tree, Sonner copy toasts, hosts/sources logo loop, and a
+  warm-gold specular primary CTA. No command menu; neon acid green and
+  film-grain stay removed.
+
 ### Changed
 
 - Redesigned the `docs/` product site to a HumanTouch-inspired warm ivory /

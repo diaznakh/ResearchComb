@@ -1,0 +1,74 @@
+/* Code Morph — toggle between two tokenized snippets. */
+.code-morph {
+  margin: 2rem 0 0;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--background);
+  overflow: hidden;
+}
+.code-morph__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--muted);
+}
+.code-morph__file {
+  color: var(--muted-foreground);
+  font: 0.62rem/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.code-morph__toggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+  background: var(--background);
+}
+.code-morph__toggle button {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted-foreground);
+  padding: 6px 10px;
+  font: 0.62rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.code-morph__toggle button[aria-pressed="true"] {
+  background: #eab308;
+  color: #0f0f0e;
+}
+html.dark .code-morph__toggle button[aria-pressed="true"] {
+  background: #e5b84b;
+  color: #0f0f0e;
+}
+.code-morph__body {
+  margin: 0;
+  padding: 16px 18px 18px;
+  overflow: auto;
+  color: var(--foreground);
+  background: var(--background);
+  font: 0.78rem/1.55 var(--font-mono);
+  white-space: pre;
+}
+html.dark .code-morph__body {
+  background: #141413;
+}
+.code-morph__token {
+  display: inline;
+  transition: opacity 180ms ease, color 180ms ease, filter 180ms ease;
+}
+.code-morph.is-morphing .code-morph__token.is-changing {
+  color: var(--gold);
+  filter: blur(0.4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .code-morph__token { transition: none; filter: none !important; }
+}

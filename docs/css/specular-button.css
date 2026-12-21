@@ -1,0 +1,145 @@
+/* Specular Button — ported from React Bits (https://reactbits.dev/components/specular-button), MIT + Commons Clause.
+   HumanTouch palette: ivory/charcoal surfaces, warm gold #eab308 / #e5b84b. */
+
+.specular-button {
+  --sb-radius: 999px;
+  --sb-tint: #eab308;
+  --sb-tint-opacity: 1;
+  --sb-blur: 0px;
+  --sb-text-color: #0f0f0e;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  margin: 0;
+  border: 0;
+  border-radius: var(--sb-radius);
+  overflow: visible;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  text-decoration: none;
+  color: var(--sb-text-color);
+  background: color-mix(in srgb, var(--sb-tint) calc(var(--sb-tint-opacity) * 100%), transparent);
+  /* Soft depth only — edge highlight comes from the Specular WebGL canvas. */
+  box-shadow: 0 10px 24px -14px rgba(22, 22, 20, 0.28);
+  -webkit-backdrop-filter: blur(var(--sb-blur));
+  backdrop-filter: blur(var(--sb-blur));
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html.dark .specular-button {
+  --sb-tint: #e5b84b;
+}
+
+.specular-button:hover,
+.specular-button:focus-visible,
+.specular-button:active {
+  color: var(--sb-text-color);
+}
+
+.specular-button .specular-button__label {
+  color: inherit;
+}
+
+.specular-button:active {
+  transform: scale(0.97);
+}
+
+.specular-button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--gold, #eab308) 70%, transparent);
+  outline-offset: 3px;
+}
+
+.specular-button:disabled,
+.specular-button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+  pointer-events: none;
+}
+
+.specular-button:disabled:active,
+.specular-button[aria-disabled="true"]:active {
+  transform: none;
+}
+
+.specular-button--sm {
+  padding: 10px 18px;
+  font-size: 0.8125rem;
+}
+
+.specular-button--md {
+  padding: 12px 22px;
+  font-size: 0.875rem;
+}
+
+.specular-button--lg {
+  padding: 16px 28px;
+  font-size: 0.9375rem;
+}
+
+.specular-button--cta {
+  padding: 0 1.25rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  --sb-tint: #eab308;
+  --sb-tint-opacity: 1;
+  --sb-text-color: #0f0f0e;
+  background: #eab308;
+  color: #0f0f0e;
+}
+
+html.dark .specular-button--cta {
+  --sb-tint: #e5b84b;
+  background: #e5b84b;
+  color: #0f0f0e;
+}
+
+.specular-button--ghost {
+  --sb-tint: var(--foreground);
+  --sb-tint-opacity: 0.06;
+  --sb-text-color: var(--foreground);
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+}
+
+.specular-button__light {
+  position: absolute;
+  inset: -24px;
+  z-index: 1;
+  display: block;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.specular-button__label {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specular-button {
+    transition: none;
+  }
+
+  .specular-button:active {
+    transform: none;
+  }
+}
