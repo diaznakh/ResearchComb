@@ -61,9 +61,11 @@
     io.observe(root);
   };
 
-  const formatCount = (value, decimals) => {
+  const formatCount = (value, decimals, useComma) => {
     if (decimals > 0) return value.toFixed(decimals);
-    return String(Math.round(value));
+    const rounded = String(Math.round(value));
+    if (!useComma) return rounded;
+    return rounded.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   };
 
   const mountCount = (el) => {
@@ -73,11 +75,12 @@
     if (!Number.isFinite(to)) return;
     const suffix = el.dataset.countSuffix || "";
     const prefix = el.dataset.countPrefix || "";
+    const useComma = el.dataset.countFormat === "comma";
     const decimals = Math.max(0, Number(el.dataset.countDecimals) || (String(el.dataset.countTo).includes(".") ? 1 : 0));
     const duration = Math.max(200, Number(el.dataset.countDuration) || 1100);
 
     const finish = () => {
-      el.textContent = `${prefix}${formatCount(to, decimals)}${suffix}`;
+      el.textContent = `${prefix}${formatCount(to, decimals, useComma)}${suffix}`;
     };
 
     if (reduceMotion()) {
@@ -85,14 +88,14 @@
       return;
     }
 
-    el.textContent = `${prefix}${formatCount(0, decimals)}${suffix}`;
+    el.textContent = `${prefix}${formatCount(0, decimals, useComma)}${suffix}`;
 
     const run = () => {
       const start = performance.now();
       const tick = (now) => {
         const t = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - t, 3);
-        el.textContent = `${prefix}${formatCount(to * eased, decimals)}${suffix}`;
+        el.textContent = `${prefix}${formatCount(to * eased, decimals, useComma)}${suffix}`;
         if (t < 1) requestAnimationFrame(tick);
         else finish();
       };

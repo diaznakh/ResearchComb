@@ -2,9 +2,15 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const THEME_KEY = "rc-theme";
 
+  const toast = (message) => {
+    if (window.ZKSonner?.toast) window.ZKSonner.toast(message);
+    else document.dispatchEvent(new CustomEvent("zk:toast", { detail: { message } }));
+  };
+
   const copyText = async (text, button) => {
     try {
       await navigator.clipboard.writeText(text);
+      toast("Copied to clipboard");
       if (!button) return;
       const previous = button.textContent;
       button.dataset.copied = "true";
@@ -14,6 +20,7 @@
         button.textContent = previous;
       }, 1400);
     } catch {
+      toast("Copy failed");
       if (!button) return;
       button.textContent = "Copy failed";
     }
@@ -407,6 +414,15 @@ right step for this AI client and ask before installing it.`
       if (!btn) return;
       const item = WORKFLOWS.find((entry) => entry.id === btn.dataset.workflowItem);
       if (item) renderWorkflow(item);
+    });
+
+    document.querySelectorAll("[data-skill]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const item = WORKFLOWS.find((entry) => entry.id === chip.dataset.skill);
+        if (!item) return;
+        renderWorkflow(item);
+        workflowRoot.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+      });
     });
 
     copyBtn.addEventListener("click", () => copyText(active.prompt, copyBtn));

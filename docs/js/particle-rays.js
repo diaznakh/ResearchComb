@@ -5,7 +5,7 @@
   const loadCss = () => {
     const script = document.currentScript || [...document.scripts].find((node) => node.src && node.src.includes("particle-rays.js"));
     if (!script?.src) return;
-    const href = new URL("../css/particle-rays.css?v=1", script.src).href;
+    const href = new URL("../css/particle-rays.css?v=2", script.src).href;
     if (document.querySelector(`link[data-ui-css="particle-rays.css"]`)) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
@@ -35,10 +35,10 @@
     }
     return {
       gold: [234, 179, 8],
-      ray: 0.09,
-      dust: 0.32,
-      wash: 0.1,
-      spark: 0.55
+      ray: 0.14,
+      dust: 0.4,
+      wash: 0.14,
+      spark: 0.6
     };
   };
 
@@ -237,22 +237,34 @@
       });
     };
 
-    host.addEventListener("pointermove", (event) => {
+    /* Host sits behind content (pointer-events: none); track the window and
+       map coordinates when the pointer is inside the host bounds. */
+    const insideHost = (clientX, clientY) => {
+      const rect = host.getBoundingClientRect();
+      return (
+        clientX >= rect.left &&
+        clientX <= rect.right &&
+        clientY >= rect.top &&
+        clientY <= rect.bottom
+      );
+    };
+
+    const onPointerMove = (event) => {
       if (event.pointerType !== "mouse") return;
+      if (!insideHost(event.clientX, event.clientY)) {
+        pointer.active = false;
+        return;
+      }
       const rect = host.getBoundingClientRect();
       pointer.x = event.clientX - rect.left;
       pointer.y = event.clientY - rect.top;
       pointer.active = true;
       if (Math.random() > 0.55) spawnSpark(pointer.x, pointer.y);
-    });
+    };
 
-    host.addEventListener("pointerleave", (event) => {
+    const onPointerDown = (event) => {
       if (event.pointerType !== "mouse") return;
-      pointer.active = false;
-    });
-
-    host.addEventListener("pointerdown", (event) => {
-      if (event.pointerType !== "mouse") return;
+      if (!insideHost(event.clientX, event.clientY)) return;
       const rect = host.getBoundingClientRect();
       ripples.push({
         x: event.clientX - rect.left,
@@ -262,7 +274,10 @@
         life: 0.55,
         max: 0.55
       });
-    });
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
 
     particles = Array.from({ length: count }, makeParticle);
     makeRays();

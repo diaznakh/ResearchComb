@@ -57,27 +57,28 @@
       bar.style.left = `${(start / total) * 100}%`;
       bar.style.width = `${Math.max((duration / total) * 100, 3)}%`;
       bar.setAttribute("aria-label", `${span.name} ${duration.toFixed(1)} milliseconds`);
-      const toggle = () => {
-        const open = !row.classList.contains("is-open");
-        rows.querySelectorAll(".trace__row").forEach((other) => {
-          other.classList.remove("is-open");
-          other.querySelector(".trace__bar")?.setAttribute("aria-expanded", "false");
-        });
-        if (open) {
-          row.classList.add("is-open");
-          bar.setAttribute("aria-expanded", "true");
-        }
-      };
-      bar.addEventListener("click", toggle);
-      bar.addEventListener("pointerenter", (event) => {
-        if (event.pointerType !== "mouse") return;
-        if (!(window.matchMedia?.("(hover: hover) and (pointer: fine)").matches)) return;
+      const openRow = () => {
         rows.querySelectorAll(".trace__row").forEach((other) => {
           other.classList.remove("is-open");
           other.querySelector(".trace__bar")?.setAttribute("aria-expanded", "false");
         });
         row.classList.add("is-open");
         bar.setAttribute("aria-expanded", "true");
+      };
+      const toggle = () => {
+        if (row.classList.contains("is-open")) {
+          row.classList.remove("is-open");
+          bar.setAttribute("aria-expanded", "false");
+          return;
+        }
+        openRow();
+      };
+      /* Click/tap toggles; mouse hover only opens (does not fight the click). */
+      bar.addEventListener("click", toggle);
+      bar.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse") return;
+        if (!(window.matchMedia?.("(hover: hover) and (pointer: fine)").matches)) return;
+        openRow();
       });
       rows.appendChild(row);
     });

@@ -1,7 +1,9 @@
-/* Particle Rays — warm gold canvas wash behind hero/content. */
+/* Particle Rays — warm gold canvas wash behind hero/content.
+   Hosts already position themselves (e.g. .hero-ambient absolute fill).
+   Do NOT force position:relative here — it collapses absolute hosts to 0 height. */
 [data-particle-rays] {
-  position: relative;
   isolation: isolate;
+  overflow: hidden;
 }
 
 .particle-rays {
@@ -17,6 +19,17 @@
 [data-particle-rays] > :not(.particle-rays) {
   position: relative;
   z-index: 1;
+}
+
+/* Explicit fill helpers when the host is only marked with data-particle-rays */
+.hero-ambient[data-particle-rays],
+.cta-ambient[data-particle-rays] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
 }
 
 [data-particle-rays].is-particle-rays-static::before {

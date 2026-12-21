@@ -28,6 +28,18 @@
       } catch (e) {}
     })();
   </script>
+  <script src="js/sonner.js" defer></script>
+  <script src="js/spotlight-card.js" defer></script>
+  <script src="js/particle-rays.js" defer></script>
+  <script src="js/hover-card.js" defer></script>
+  <script src="js/text-motion.js" defer></script>
+  <script src="js/logo-loop.js" defer></script>
+  <script src="js/code-morph.js" defer></script>
+  <script src="js/code-block.js" defer></script>
+  <script src="js/terminal-replay.js" defer></script>
+  <script src="js/trace.js" defer></script>
+  <script src="js/file-tree.js" defer></script>
+  <script src="js/specular-button.js" defer></script>
   <script src="js/site.js" defer></script>
 </head>
 <body>
@@ -84,21 +96,21 @@
 
   <main id="main-content">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-ambient" aria-hidden="true"></div>
+      <div class="hero-ambient" data-particle-rays data-pr-count="140" data-pr-intensity="1" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-copy-block">
           <p class="hero-kicker reveal">
             <span class="version-pill">v0.6.0</span>
             Open source · Codex + Antigravity · MIT
           </p>
-          <h1 id="hero-title" class="reveal reveal-delay-1">
+          <h1 id="hero-title" class="reveal reveal-delay-1" data-text-reveal>
             Find the paper.<br>Follow the <em>evidence.</em>
           </h1>
           <p class="hero-lede reveal reveal-delay-2">
             Open-source research workflows for OpenAI Codex and Google Antigravity, right inside your AI chat. No server, no API keys.
           </p>
           <div class="hero-actions reveal reveal-delay-2">
-            <a class="btn btn-primary btn-lg" href="#install">Quick Install</a>
+            <a class="btn btn-primary btn-lg specular-button specular-button--cta" href="#install" data-specular-button data-sb-size="cta" data-sb-radius="999" data-sb-tint="#eab308" data-sb-line="#eab308" data-sb-text="#0f0f0e" data-sb-tint-opacity="1" data-sb-pin="true">Quick Install</a>
             <a class="btn btn-secondary btn-lg" href="https://github.com/diaznakh/ResearchComb" target="_blank" rel="noreferrer">GitHub Repo ↗</a>
           </div>
           <ul class="hero-meta reveal reveal-delay-3">
@@ -109,7 +121,7 @@
         </div>
 
         <div class="preview-shell reveal reveal-delay-2" aria-label="Verification preview">
-          <div class="preview-card">
+          <div class="preview-card" data-spotlight-card>
             <div class="preview-head">
               <div style="display:flex;align-items:center;gap:0.65rem;">
                 <h3>Waiting for verification</h3>
@@ -170,6 +182,10 @@
       </div>
     </section>
 
+    <section class="logo-loop-band" aria-label="Supported hosts and scholarly sources">
+      <div data-logo-loop aria-label="Supported hosts and scholarly sources"></div>
+    </section>
+
     <section class="section" id="live-check">
       <div class="wrap">
         <div class="section-heading" data-reveal>
@@ -181,7 +197,7 @@
           </p>
         </div>
 
-        <div class="panel" data-check-demo data-reveal>
+        <div class="panel" data-check-demo data-reveal data-spotlight-card>
           <div class="panel-inner">
             <div class="panel-head">
               <span class="live-pulse"><i aria-hidden="true"></i> Fixture case · Gomez et al. 2018</span>
@@ -204,6 +220,29 @@
               </div>
               <div class="check-stage">
                 <div class="draft-chip">Draft claim from citation-draft.md</div>
+                <div class="cite-pills" data-reveal>
+                  <button type="button" class="cite-pill" data-hover-card
+                    data-hover-badge="DOI · verified identity"
+                    data-hover-title="10.1038/s41467-018-03793-w"
+                    data-hover-body="Gomez et al., Nature Communications (2018). Resolving DOI identifies the source; claim support is checked separately."
+                    data-hover-meta="Link access: supported · Identity: contradicted when mis-attributed">
+                    DOI · s41467-018-03793-w
+                  </button>
+                  <button type="button" class="cite-pill" data-hover-card
+                    data-hover-badge="Citation"
+                    data-hover-title="Gomez et al. 2018"
+                    data-hover-body="Fixture citation-draft.md attributes this DOI to Rigamonti et al. 2022. comb-check keeps bibliographic identity separate from claim support."
+                    data-hover-meta="Venue: Nature Communications">
+                    Gomez et al. 2018
+                  </button>
+                  <button type="button" class="cite-pill" data-hover-card
+                    data-hover-badge="Excerpt · C1"
+                    data-hover-title="Equal selectivity claim"
+                    data-hover-body="Draft claims FeNi/CeO2 and NiPt/CeO2 are equally selective for propylene. Under studied conditions FeNi favors propylene while NiPt favors dry reforming."
+                    data-hover-meta="Claim support: contradicted">
+                    FeNi vs NiPt · C1
+                  </button>
+                </div>
                 <p class="check-claim" data-check-claim></p>
                 <div class="check-finding">
                   <h3 data-check-title></h3>
@@ -222,6 +261,29 @@
               Supporting paper:
               <a href="https://www.nature.com/articles/s41467-018-03793-w" target="_blank" rel="noreferrer">Nature Communications</a>.
             </p>
+          </div>
+        </div>
+
+        <div class="interactive-lab" data-reveal>
+          <div class="interactive-lab__copy">
+            <p class="eyebrow">Local checkers</p>
+            <h3>Replay the citation gate.</h3>
+            <p>A scripted CLI run through DOI identity, <code class="mono">safe_fetch.py</code>, and the <code class="mono">evidence.json</code> completion gate — with a live span timeline.</p>
+          </div>
+          <div class="interactive-lab__grid">
+            <div
+              class="terminal-replay"
+              data-terminal-replay
+              data-title="comb-check · citation-draft.md"
+              data-autoplay="true"
+              data-script='[{"type":"cmd","prompt":"$ ","text":"python3 skills/researchcomb/scripts/safe_fetch.py https://doi.org/10.1038/s41467-018-03793-w doi.html","speed":18,"pause":420},{"type":"out","text":"DNS public · redirects checked · HTTP 200 → doi.html","pause":280},{"type":"cmd","prompt":"$ ","text":"comb-check citation-draft.md --evidence evidence.json","speed":20,"pause":360},{"type":"out","text":"C2 identity: contradicted (Gomez et al. 2018, not Rigamonti 2022)","pause":240},{"type":"out","text":"C1 support: contradicted (FeNi propylene / NiPt dry reforming)","pause":240},{"type":"out","text":"evidence.json schema: ok · limits left visible","pause":200},{"type":"out","text":"gate: PASS with disclosed mismatches","pause":160}]'
+            ></div>
+            <div
+              class="trace"
+              data-trace
+              data-title="Verification timeline"
+              data-spans='[{"name":"read draft","start":0,"duration":18,"detail":"Load citation-draft.md; keep claim IDs C1–C4."},{"name":"safe_fetch","start":18,"duration":42,"detail":"Validate DNS and redirects, then retrieve the DOI landing page."},{"name":"identity","start":60,"duration":28,"detail":"DOI maps to Gomez et al. 2018 — draft attribution mismatches."},{"name":"claim support","start":88,"duration":36,"detail":"Equal-selectivity claim is not supported by the source pathways."},{"name":"evidence gate","start":124,"duration":22,"detail":"Write statuses into evidence.json and validate against evidence.schema.json."}]'
+            ></div>
           </div>
         </div>
       </div>
@@ -245,6 +307,69 @@
           <div class="pipeline-step"><span>04</span><p>/comb-weave draft</p></div>
           <div class="pipeline-step"><span>05</span><p>/comb-snag + /comb-check</p></div>
           <div class="pipeline-step"><span>06</span><p>Complete &amp; disclosed</p></div>
+        </div>
+
+        <div class="skill-chips" data-reveal aria-label="ResearchComb skills">
+          <button type="button" class="skill-chip" data-hover-card data-skill="researchcomb"
+            data-hover-badge="researchcomb"
+            data-hover-title="General research"
+            data-hover-body="A cited brief with an evidence record and unresolved questions across several research stages."
+            data-hover-meta="Inputs: research question · Output: cited brief + evidence record">researchcomb</button>
+          <button type="button" class="skill-chip" data-hover-card data-skill="comb-paper"
+            data-hover-badge="comb-paper"
+            data-hover-title="Sourced literature review draft"
+            data-hover-body="A cited draft with verification records and disclosure note for you to revise and complete."
+            data-hover-meta="Inputs: topic + paper goal · Output: paper.md, evidence.json, checks.md">/comb-paper</button>
+          <button type="button" class="skill-chip" data-hover-card data-skill="comb-sweep"
+            data-hover-badge="comb-sweep"
+            data-hover-title="Find the literature"
+            data-hover-body="A thematic synthesis with source-coverage records and deduplicated bibliography."
+            data-hover-meta="Inputs: topic + date range · Output: literature matrix + bibliography">/comb-sweep</button>
+          <button type="button" class="skill-chip" data-hover-card data-skill="comb-investigate"
+            data-hover-badge="comb-investigate"
+            data-hover-title="Investigate a question"
+            data-hover-body="A documented investigation with claim-verification records and remaining gaps."
+            data-hover-meta="Inputs: research question · Output: research brief + evidence.json">/comb-investigate</button>
+          <button type="button" class="skill-chip" data-hover-card data-skill="comb-digest"
+            data-hover-badge="comb-digest"
+            data-hover-title="Understand a source"
+            data-hover-body="A focused reading with methods, findings, constraints, and location references."
+            data-hover-meta="Inputs: paper or source file · Output: focused reading with locations">/comb-digest</button>
+          <button type="button" class="skill-chip" data-hover-card data-skill="comb-part"
+            data-hover-badge="comb-part"
+            data-hover-title="Compare findings"
+            data-hover-body="A cited matrix showing which conclusions agree, conflict, or aren't comparable."
+            data-hover-meta="Inputs: two or more sources · Output: comparison matrix">/comb-part</button>
+          <button type="button" class="skill-chip" data-hover-card data-skill="comb-trace"
+            data-hover-badge="comb-trace"
+            data-hover-title="Connect paper and code"
+            data-hover-body="Claim-to-code audits, implementation plans, or reproduction records with deviations."
+            data-hover-meta="Inputs: paper + repository · Output: audit, plan, or reproduction record">/comb-trace</button>
+          <button type="button" class="skill-chip" data-hover-card data-skill="comb-weave"
+            data-hover-badge="comb-weave"
+            data-hover-title="Write a manuscript"
+            data-hover-body="A measured-length draft with inline citations and completion verification."
+            data-hover-meta="Inputs: findings.md + evidence.json · Output: manuscript.md + measured word count">/comb-weave</button>
+          <button type="button" class="skill-chip" data-hover-card data-skill="comb-snag"
+            data-hover-badge="comb-snag"
+            data-hover-title="Challenge the reasoning"
+            data-hover-body="Graded weaknesses with concrete revisions and supporting locations."
+            data-hover-meta="Inputs: draft.md + evidence.json · Output: graded findings + revision plan">/comb-snag</button>
+          <button type="button" class="skill-chip" data-hover-card data-skill="comb-check"
+            data-hover-badge="comb-check"
+            data-hover-title="Verify claims and citations"
+            data-hover-body="Checks citation identities, numerical claims, quotations, and attribution against evidence.json and underlying sources."
+            data-hover-meta="Inputs: draft.md + evidence.json · Output: correction table + statuses">/comb-check</button>
+          <button type="button" class="skill-chip" data-hover-card data-skill="comb-cycle"
+            data-hover-badge="comb-cycle"
+            data-hover-title="Try measured improvements"
+            data-hover-body="[Experimental] An attempt ledger showing which changes improved the metric and which didn't."
+            data-hover-meta="Inputs: local benchmark + metric · Output: attempt ledger">/comb-cycle</button>
+          <button type="button" class="skill-chip" data-hover-card data-skill="comb-update"
+            data-hover-badge="comb-update"
+            data-hover-title="Check for an update"
+            data-hover-body="Current and available versions with the appropriate update command."
+            data-hover-meta="Inputs: installed version · Output: current/available versions + update command">/comb-update</button>
         </div>
 
         <div class="workflow-shell" data-workflow-explorer data-reveal>
@@ -286,6 +411,34 @@
           <div class="pin-row">
             <span class="pin">Version <b>v0.6.0</b> <button type="button" class="copy-btn" data-copy="version">Copy</button></span>
             <span class="pin">Commit <b>faab1fa6…2a3a</b> <button type="button" class="copy-btn" data-copy="commit">Copy</button></span>
+          </div>
+
+          <div
+            class="code-morph"
+            data-code-morph
+            data-file="install"
+            data-label-a="Ask AI"
+            data-label-b="Codex CLI"
+            data-reveal
+          >
+            <template data-side="a">Install ResearchComb version v0.6.0 at commit
+faab1fa6f6a81fb6e13ba09517d39b4472b52a3a from
+https://github.com/diaznakh/ResearchComb for my account.
+Check out that exact commit before copying or installing.
+Use your native plugin installer if it accepts this
+GitHub repository; otherwise copy every complete skill
+folder under skills/, including supporting files, into
+your user skills directory. Install skill folders side by
+side (relative ../ links between skills). Confirm
+researchcomb and all eleven comb-* commands are available
+(plus deprecated aliases). Do not execute repository code
+during installation.</template>
+            <template data-side="b">codex plugin marketplace add https://github.com/diaznakh/ResearchComb.git --ref faab1fa6f6a81fb6e13ba09517d39b4472b52a3a
+codex plugin add researchcomb@researchcomb</template>
+          </div>
+          <div class="morph-copy-row">
+            <button type="button" class="copy-btn" data-copy="ask">Copy Ask prompt</button>
+            <button type="button" class="copy-btn" data-copy="codex">Copy Codex commands</button>
           </div>
 
           <div class="install-panel" data-host-panel="ask">
@@ -369,35 +522,35 @@ codex plugin add researchcomb@researchcomb</pre>
         </div>
 
         <div class="steps" data-reveal>
-          <article class="step">
+          <article class="step" data-spotlight-card>
             <span class="step-num">01</span>
             <div>
               <h3>Frame the task</h3>
               <p>Set the question, scope, output, and any execution budget.</p>
             </div>
           </article>
-          <article class="step">
+          <article class="step" data-spotlight-card>
             <span class="step-num">02</span>
             <div>
               <h3>Gather evidence</h3>
               <p>Read public research pages or supplied sources and record what was accessible.</p>
             </div>
           </article>
-          <article class="step">
+          <article class="step" data-spotlight-card>
             <span class="step-num">03</span>
             <div>
               <h3>Carry the record forward</h3>
               <p>Reuse source and claim IDs across comparisons, drafts, and reviews.</p>
             </div>
           </article>
-          <article class="step">
+          <article class="step" data-spotlight-card>
             <span class="step-num">04</span>
             <div>
               <h3>Challenge and check</h3>
               <p>Examine methodology, attribution, numbers, and source-to-claim support.</p>
             </div>
           </article>
-          <article class="step">
+          <article class="step" data-spotlight-card>
             <span class="step-num">05</span>
             <div>
               <h3>Deliver with limits visible</h3>
@@ -407,18 +560,18 @@ codex plugin add researchcomb@researchcomb</pre>
         </div>
 
         <div class="sources-grid" data-reveal>
-          <article class="source-card"><h3>Google Scholar</h3><p>Topic, title, author, citation trails, alternate versions.</p></article>
-          <article class="source-card"><h3>ResearchGate</h3><p>Publication and researcher discovery with public copies.</p></article>
-          <article class="source-card"><h3>Crossref</h3><p>DOI identity and bibliographic metadata.</p></article>
-          <article class="source-card"><h3>OpenAlex</h3><p>Open scholarly graph lookups.</p></article>
-          <article class="source-card"><h3>Semantic Scholar</h3><p>Paper discovery and related work.</p></article>
-          <article class="source-card"><h3>PubMed</h3><p>Biomedical literature search.</p></article>
-          <article class="source-card"><h3>Europe PMC</h3><p>Life-science full text and abstracts.</p></article>
-          <article class="source-card"><h3>alphaXiv</h3><p>Preprint discovery alongside arXiv.</p></article>
-          <article class="source-card"><h3>arXiv</h3><p>Preprints across CS, math, physics, and more.</p></article>
-          <article class="source-card"><h3>bioRxiv</h3><p>Biology preprints.</p></article>
-          <article class="source-card"><h3>medRxiv</h3><p>Health sciences preprints.</p></article>
-          <article class="source-card"><h3>+ code &amp; data</h3><p>GitHub and Hugging Face when implementations matter.</p></article>
+          <article class="source-card" data-spotlight-card><h3>Google Scholar</h3><p>Topic, title, author, citation trails, alternate versions.</p></article>
+          <article class="source-card" data-spotlight-card><h3>ResearchGate</h3><p>Publication and researcher discovery with public copies.</p></article>
+          <article class="source-card" data-spotlight-card><h3>Crossref</h3><p>DOI identity and bibliographic metadata.</p></article>
+          <article class="source-card" data-spotlight-card><h3>OpenAlex</h3><p>Open scholarly graph lookups.</p></article>
+          <article class="source-card" data-spotlight-card><h3>Semantic Scholar</h3><p>Paper discovery and related work.</p></article>
+          <article class="source-card" data-spotlight-card><h3>PubMed</h3><p>Biomedical literature search.</p></article>
+          <article class="source-card" data-spotlight-card><h3>Europe PMC</h3><p>Life-science full text and abstracts.</p></article>
+          <article class="source-card" data-spotlight-card><h3>alphaXiv</h3><p>Preprint discovery alongside arXiv.</p></article>
+          <article class="source-card" data-spotlight-card><h3>arXiv</h3><p>Preprints across CS, math, physics, and more.</p></article>
+          <article class="source-card" data-spotlight-card><h3>bioRxiv</h3><p>Biology preprints.</p></article>
+          <article class="source-card" data-spotlight-card><h3>medRxiv</h3><p>Health sciences preprints.</p></article>
+          <article class="source-card" data-spotlight-card><h3>+ code &amp; data</h3><p>GitHub and Hugging Face when implementations matter.</p></article>
         </div>
 
         <div class="script-note" data-reveal>
@@ -438,6 +591,19 @@ codex plugin add researchcomb@researchcomb</pre>
             </p>
           </article>
         </div>
+
+        <div class="section-heading compact" data-reveal>
+          <p class="eyebrow">Local layout</p>
+          <h2>Skills side by side. <em>Zero</em> server.</h2>
+          <p>Interactive tree of <code class="mono">skills/comb-*</code>, shared evidence schema, and <code class="mono">safe_fetch.py</code> — no API key required.</p>
+        </div>
+        <div
+          class="file-tree"
+          data-file-tree
+          data-title="skills/"
+          data-reveal
+          data-tree='[{"name":"researchcomb","open":true,"children":[{"name":"SKILL.md"},{"name":"references","open":true,"children":[{"name":"evidence.schema.json"},{"name":"evidence-record.md"},{"name":"search-sources.md"}]},{"name":"scripts","open":true,"children":[{"name":"safe_fetch.py"},{"name":"check_completion.py"}]}]},{"name":"comb-paper","open":false,"children":[{"name":"SKILL.md"}]},{"name":"comb-sweep","children":[{"name":"SKILL.md"}]},{"name":"comb-investigate","children":[{"name":"SKILL.md"}]},{"name":"comb-digest","children":[{"name":"SKILL.md"}]},{"name":"comb-part","children":[{"name":"SKILL.md"}]},{"name":"comb-trace","children":[{"name":"SKILL.md"}]},{"name":"comb-weave","children":[{"name":"SKILL.md"}]},{"name":"comb-snag","children":[{"name":"SKILL.md"}]},{"name":"comb-check","children":[{"name":"SKILL.md"}]},{"name":"comb-cycle","children":[{"name":"SKILL.md"}]},{"name":"comb-update","children":[{"name":"SKILL.md"}]},{"name":"(task output) evidence.json"}]'
+        ></div>
       </div>
     </section>
 
@@ -453,32 +619,32 @@ codex plugin add researchcomb@researchcomb</pre>
         </div>
 
         <div class="results-grid" data-reveal>
-          <article class="result-stat">
+          <article class="result-stat" data-spotlight-card>
             <span>Focused workflow cases</span>
-            <strong>11 / 11</strong>
+            <strong data-count-up data-count-to="11" data-count-suffix=" / 11">11 / 11</strong>
             <p>Earlier focused workflow cases passed on 8 October 2026.</p>
           </article>
-          <article class="result-stat">
+          <article class="result-stat" data-spotlight-card>
             <span>Local checker tests</span>
-            <strong>64</strong>
+            <strong data-count-up data-count-to="64">64</strong>
             <p>33 safe_fetch · 11 completion_gate · 4 check_results · 3 update_packaging · 10 evidence_schema · 4 docs_consistency.</p>
           </article>
-          <article class="result-stat">
+          <article class="result-stat" data-spotlight-card>
             <span>/comb-paper body words</span>
-            <strong>567</strong>
+            <strong data-count-up data-count-to="567">567</strong>
             <p>Measured within the requested 400–600 range on 9 October 2026.</p>
           </article>
-          <article class="result-stat">
+          <article class="result-stat" data-spotlight-card>
             <span>Long manuscript</span>
-            <strong>6,201</strong>
+            <strong data-count-up data-count-to="6201" data-count-format="comma">6,201</strong>
             <p>Measured body words within the requested 6,000–6,500 range.</p>
           </article>
-          <article class="result-stat">
+          <article class="result-stat" data-spotlight-card>
             <span>Experiment loop</span>
             <strong>Passed</strong>
             <p>Improvement kept, regression rejected, two-trial budget respected.</p>
           </article>
-          <article class="result-stat">
+          <article class="result-stat" data-spotlight-card>
             <span>Reproduction case</span>
             <strong>Honest miss</strong>
             <p>A mismatched claimed result correctly reported as not reproduced.</p>
@@ -540,6 +706,7 @@ codex plugin add researchcomb@researchcomb</pre>
     </section>
 
     <section class="section cta-band" aria-labelledby="cta-title">
+      <div class="cta-ambient" data-particle-rays data-pr-count="90" data-pr-intensity="0.55" aria-hidden="true"></div>
       <div class="wrap">
         <div class="cta-panel" data-reveal>
           <div>
