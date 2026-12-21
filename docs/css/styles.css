@@ -91,6 +91,13 @@ body {
   overflow-x: clip;
 }
 
+/* Keep page content above the fixed dither field ([data-dither] at z-index 0). */
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -170,9 +177,9 @@ button {
 }
 
 .site-header.is-scrolled {
-  background: color-mix(in srgb, var(--background) 78%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--background) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom-color: var(--border);
 }
 
@@ -1921,14 +1928,7 @@ body.drawer-open {
   gap: 0.65rem;
 }
 
-/* —— Interactive enhancements (particle / hover / lab / chips) —— */
-.cta-ambient {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
+/* —— Interactive enhancements (hover / lab / chips) —— */
 .logo-loop-band {
   padding: 0;
   border: 0;

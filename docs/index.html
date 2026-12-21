@@ -30,7 +30,7 @@
   </script>
   <script src="js/sonner.js" defer></script>
   <script src="js/spotlight-card.js" defer></script>
-  <script src="js/particle-rays.js" defer></script>
+  <script src="js/dither.js" defer></script>
   <script src="js/hover-card.js" defer></script>
   <script src="js/text-motion.js" defer></script>
   <script src="js/logo-loop.js" defer></script>
@@ -43,6 +43,7 @@
   <script src="js/site.js" defer></script>
 </head>
 <body>
+  <div class="dither-host" data-dither aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header" data-site-header>
@@ -96,7 +97,7 @@
 
   <main id="main-content">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-ambient" data-particle-rays data-pr-count="140" data-pr-intensity="1" aria-hidden="true"></div>
+      <div class="hero-ambient" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-copy-block">
           <p class="hero-kicker reveal">
@@ -706,7 +707,6 @@ codex plugin add researchcomb@researchcomb</pre>
     </section>
 
     <section class="section cta-band" aria-labelledby="cta-title">
-      <div class="cta-ambient" data-particle-rays data-pr-count="90" data-pr-intensity="0.55" aria-hidden="true"></div>
       <div class="wrap">
         <div class="cta-panel" data-reveal>
           <div>
