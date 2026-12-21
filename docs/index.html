@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ResearchComb — Find the paper. Follow the evidence.</title>
   <meta name="description" content="Open-source research workflows for OpenAI Codex and Google Antigravity, right inside your AI chat. No server, no API keys.">
-  <meta name="theme-color" content="#0c0d0c">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="ResearchComb — Find the paper. Follow the evidence.">
   <meta property="og:description" content="Open-source research workflows for OpenAI Codex and Google Antigravity. Eleven comb-* workflows plus researchcomb. MIT licensed.">
   <meta property="og:type" content="website">
@@ -15,120 +16,157 @@
   <meta name="twitter:description" content="Find the paper. Follow the evidence.">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/card-nav.css">
-  <link rel="stylesheet" href="css/specular-button.css">
-  <link rel="stylesheet" href="css/noise.css">
-  <script src="js/card-nav.js" defer></script>
-  <script src="js/specular-button.js" defer></script>
-  <script src="js/neon-glyphs.js" defer></script>
-  <script src="js/noise.js" defer></script>
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("rc-theme");
+        if (stored === "dark") document.documentElement.classList.add("dark");
+      } catch (e) {}
+    })();
+  </script>
   <script src="js/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <div class="card-nav-shell" data-card-nav data-surface="dark" data-at-top>
-    <div class="card-nav">
-      <nav class="card-nav__panel" aria-label="Primary navigation">
-        <div class="card-nav__rim" aria-hidden="true"></div>
-        <div class="card-nav__bar">
-          <button type="button" class="card-nav__menu" aria-expanded="false" aria-controls="rc-card-nav-content">
-            <span class="card-nav__burger" aria-hidden="true">
-              <span class="card-nav__line card-nav__line--top"></span>
-              <span class="card-nav__line card-nav__line--bottom"></span>
-            </span>
-            <span class="card-nav__menu-label">
-              <span class="card-nav__word card-nav__word--open">Menu</span>
-              <span class="card-nav__word card-nav__word--close" aria-hidden="true">Close</span>
-            </span>
-          </button>
+  <header class="site-header" data-site-header>
+    <div class="site-header__inner">
+      <a class="brand" href="#top" aria-label="ResearchComb home">
+        <img src="assets/logo.png" width="28" height="28" alt="">
+        <span class="brand__word">Research<em>Comb</em></span>
+      </a>
 
-          <a class="card-nav__logo brand-mark" href="#top" aria-label="ResearchComb home">
-            <img src="assets/logo.png" width="28" height="28" alt="">
-            <span>Research<em>Comb</em></span>
-          </a>
+      <ul class="nav-desktop" aria-label="Primary">
+        <li><a href="#live-check">Live Check</a></li>
+        <li><a href="#workflows">Workflows</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#tests">Tests</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
 
-          <a
-            class="card-nav__cta"
-            href="https://github.com/diaznakh/ResearchComb"
-            target="_blank"
-            rel="noreferrer"
-            data-specular-button
-            data-sb-size="cta"
-            data-sb-tint="#c9ff4a"
-            data-sb-tint-opacity="1"
-            data-sb-text="#0c0d0c"
-            data-sb-line="#c9ff4a"
-            data-sb-base="#55564f"
-            data-sb-radius="10"
-          >GitHub</a>
-        </div>
-
-        <div class="card-nav__content" id="rc-card-nav-content" aria-hidden="true">
-          <div class="card-nav__cards">
-            <div class="card-nav__card" data-tinted style="background:var(--acid);color:var(--ink)">
-              <div class="card-nav__card-head">
-                <span class="card-nav__label">Product</span>
-                <p class="card-nav__description">See workflows, live citation checks, and install pins.</p>
-              </div>
-              <ul class="card-nav__links">
-                <li><a class="card-nav__link" href="#workflows" tabindex="-1"><span class="card-nav__arrow" aria-hidden="true"><svg class="card-nav__arrow-icon card-nav__arrow-icon--out" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg><svg class="card-nav__arrow-icon card-nav__arrow-icon--in" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>Workflows</a></li>
-                <li><a class="card-nav__link" href="#live-check" tabindex="-1"><span class="card-nav__arrow" aria-hidden="true"><svg class="card-nav__arrow-icon card-nav__arrow-icon--out" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg><svg class="card-nav__arrow-icon card-nav__arrow-icon--in" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>Live Check</a></li>
-                <li><a class="card-nav__link" href="#install" tabindex="-1"><span class="card-nav__arrow" aria-hidden="true"><svg class="card-nav__arrow-icon card-nav__arrow-icon--out" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg><svg class="card-nav__arrow-icon card-nav__arrow-icon--in" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>Install</a></li>
-              </ul>
-            </div>
-            <div class="card-nav__card" data-tinted style="background:#d9ff80;color:var(--ink)">
-              <div class="card-nav__card-head">
-                <span class="card-nav__label">Proof</span>
-                <p class="card-nav__description">Recorded Codex results, limits, and FAQ.</p>
-              </div>
-              <ul class="card-nav__links">
-                <li><a class="card-nav__link" href="#tests" tabindex="-1"><span class="card-nav__arrow" aria-hidden="true"><svg class="card-nav__arrow-icon card-nav__arrow-icon--out" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg><svg class="card-nav__arrow-icon card-nav__arrow-icon--in" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>Tests</a></li>
-                <li><a class="card-nav__link" href="#faq" tabindex="-1"><span class="card-nav__arrow" aria-hidden="true"><svg class="card-nav__arrow-icon card-nav__arrow-icon--out" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg><svg class="card-nav__arrow-icon card-nav__arrow-icon--in" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>FAQ</a></li>
-                <li><a class="card-nav__link" href="https://github.com/diaznakh/ResearchComb" target="_blank" rel="noreferrer" tabindex="-1"><span class="card-nav__arrow" aria-hidden="true"><svg class="card-nav__arrow-icon card-nav__arrow-icon--out" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg><svg class="card-nav__arrow-icon card-nav__arrow-icon--in" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>GitHub</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle light and dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M21 14.3A8.5 8.5 0 0 1 9.7 3 7 7 0 1 0 21 14.3Z" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+        <a class="btn btn-primary header-cta" href="https://github.com/diaznakh/ResearchComb" target="_blank" rel="noreferrer">GitHub</a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <span class="burger" aria-hidden="true">
+            <span class="burger-top"></span>
+            <span class="burger-bottom"></span>
+          </span>
+        </button>
+      </div>
     </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-menu" data-mobile-drawer aria-hidden="true">
+    <nav aria-label="Mobile">
+      <a href="#live-check">Live Check</a>
+      <a href="#workflows">Workflows</a>
+      <a href="#install">Install</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#tests">Tests</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary" href="https://github.com/diaznakh/ResearchComb" target="_blank" rel="noreferrer">GitHub</a>
+    </nav>
   </div>
 
   <main id="main-content">
-    <section class="hero" id="top">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-ambient" aria-hidden="true"></div>
       <div class="hero-inner">
-        <p class="hero-kicker reveal">
-          <span>v0.6.0</span>
-          Open source · Codex + Antigravity · MIT
-        </p>
-        <div class="hero-brand reveal reveal-delay-1">
-          <img src="assets/logo.png" width="96" height="96" alt="ResearchComb logo: a comb passing through a sheet of paper">
-          <strong>ResearchComb</strong>
+        <div class="hero-copy-block">
+          <p class="hero-kicker reveal">
+            <span class="version-pill">v0.6.0</span>
+            Open source · Codex + Antigravity · MIT
+          </p>
+          <h1 id="hero-title" class="reveal reveal-delay-1">
+            Find the paper.<br>Follow the <em>evidence.</em>
+          </h1>
+          <p class="hero-lede reveal reveal-delay-2">
+            Open-source research workflows for OpenAI Codex and Google Antigravity, right inside your AI chat. No server, no API keys.
+          </p>
+          <div class="hero-actions reveal reveal-delay-2">
+            <a class="btn btn-primary btn-lg" href="#install">Quick Install</a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/diaznakh/ResearchComb" target="_blank" rel="noreferrer">GitHub Repo ↗</a>
+          </div>
+          <ul class="hero-meta reveal reveal-delay-3">
+            <li>11 comb-* workflows + researchcomb</li>
+            <li>Shared evidence record</li>
+            <li>Local standard-library checkers</li>
+          </ul>
         </div>
-        <h1 class="reveal reveal-delay-1">Find the paper.<br>Follow the <em>evidence.</em></h1>
-        <p class="hero-copy reveal reveal-delay-2">
-          Open-source research workflows for OpenAI Codex and Google Antigravity, right inside your AI chat. No server, no API keys.
-        </p>
-        <div class="hero-actions reveal reveal-delay-2">
-          <a
-            href="#install"
-            data-specular-button
-            data-sb-size="cta"
-            data-sb-tint="#c9ff4a"
-            data-sb-tint-opacity="1"
-            data-sb-text="#0c0d0c"
-            data-sb-line="#c9ff4a"
-            data-sb-base="#55564f"
-            data-sb-radius="10"
-          >Quick Install</a>
-          <a class="ghost-button" href="https://github.com/diaznakh/ResearchComb" target="_blank" rel="noreferrer">GitHub Repo ↗</a>
+
+        <div class="preview-shell reveal reveal-delay-2" aria-label="Verification preview">
+          <div class="preview-card">
+            <div class="preview-head">
+              <div style="display:flex;align-items:center;gap:0.65rem;">
+                <h3>Waiting for verification</h3>
+                <span class="preview-count">3</span>
+              </div>
+              <span class="preview-meta">comb-check</span>
+            </div>
+            <ul class="preview-list">
+              <li class="preview-item">
+                <span class="preview-glyph" aria-hidden="true">
+                  <span class="preview-glyph-grid">
+                    <i class="on"></i><i></i><i class="on"></i>
+                    <i></i><i class="error"></i><i></i>
+                    <i class="on"></i><i></i><i class="on"></i>
+                  </span>
+                </span>
+                <span>
+                  <strong>Source identity</strong>
+                  <span>DOI points to Gomez et al. 2018</span>
+                </span>
+                <span class="preview-meta is-error">Mismatch</span>
+              </li>
+              <li class="preview-item">
+                <span class="preview-glyph" aria-hidden="true">
+                  <span class="preview-glyph-grid">
+                    <i class="on"></i><i class="on"></i><i class="on"></i>
+                    <i></i><i class="warn"></i><i></i>
+                    <i class="on"></i><i class="on"></i><i class="on"></i>
+                  </span>
+                </span>
+                <span>
+                  <strong>Claim support</strong>
+                  <span>FeNi vs NiPt selectivity</span>
+                </span>
+                <span class="preview-meta is-warn">Qualified</span>
+              </li>
+              <li class="preview-item">
+                <span class="preview-glyph" aria-hidden="true">
+                  <span class="preview-glyph-grid">
+                    <i></i><i class="on"></i><i class="on"></i>
+                    <i class="on"></i><i class="pass"></i><i class="on"></i>
+                    <i class="on"></i><i class="on"></i><i></i>
+                  </span>
+                </span>
+                <span>
+                  <strong>Link access</strong>
+                  <span>Nature Communications DOI resolves</span>
+                </span>
+                <span class="preview-meta is-pass">Pass</span>
+              </li>
+            </ul>
+            <div class="preview-foot">
+              <span><b>2</b> separated findings</span>
+              <span><b>0</b> invented sources</span>
+            </div>
+          </div>
         </div>
-        <p class="hero-meta reveal reveal-delay-2">
-          <span>11 comb-* workflows + researchcomb</span>
-          <span>Shared evidence record</span>
-          <span>Local standard-library checkers</span>
-        </p>
       </div>
     </section>
 
@@ -144,45 +182,47 @@
         </div>
 
         <div class="panel" data-check-demo data-reveal>
-          <div class="panel-head">
-            <span class="live-pulse"><i aria-hidden="true"></i> Fixture case · Gomez et al. 2018</span>
-            <strong>comb-check</strong>
-          </div>
-          <div class="check-layout">
-            <div class="check-filters" role="tablist" aria-label="Citation check stages">
-              <button type="button" class="filter-btn" role="tab" data-check-filter aria-selected="true">
-                <strong>Source identity</strong>
-                <span>DOI vs author / year</span>
-              </button>
-              <button type="button" class="filter-btn" role="tab" data-check-filter aria-selected="false">
-                <strong>Claim support</strong>
-                <span>FeNi vs NiPt selectivity</span>
-              </button>
-              <button type="button" class="filter-btn" role="tab" data-check-filter aria-selected="false">
-                <strong>Revision</strong>
-                <span>What to fix next</span>
-              </button>
+          <div class="panel-inner">
+            <div class="panel-head">
+              <span class="live-pulse"><i aria-hidden="true"></i> Fixture case · Gomez et al. 2018</span>
+              <strong>comb-check</strong>
             </div>
-            <div class="check-stage">
-              <div class="draft-chip">Draft claim from citation-draft.md</div>
-              <p class="check-claim" data-check-claim></p>
-              <div class="check-finding">
-                <h3 data-check-title></h3>
-                <p data-check-body></p>
+            <div class="check-layout">
+              <div class="check-filters" role="tablist" aria-label="Citation check stages">
+                <button type="button" class="filter-btn" role="tab" data-check-filter aria-selected="true">
+                  <strong>Source identity</strong>
+                  <span>DOI vs author / year</span>
+                </button>
+                <button type="button" class="filter-btn" role="tab" data-check-filter aria-selected="false">
+                  <strong>Claim support</strong>
+                  <span>FeNi vs NiPt selectivity</span>
+                </button>
+                <button type="button" class="filter-btn" role="tab" data-check-filter aria-selected="false">
+                  <strong>Revision</strong>
+                  <span>What to fix next</span>
+                </button>
               </div>
-              <div class="status-row" data-check-status></div>
-              <div class="check-nav">
-                <button type="button" class="mini-btn" data-check-prev>Previous</button>
-                <button type="button" class="mini-btn" data-check-next>Next check</button>
+              <div class="check-stage">
+                <div class="draft-chip">Draft claim from citation-draft.md</div>
+                <p class="check-claim" data-check-claim></p>
+                <div class="check-finding">
+                  <h3 data-check-title></h3>
+                  <p data-check-body></p>
+                </div>
+                <div class="status-row" data-check-status></div>
+                <div class="check-nav">
+                  <button type="button" class="mini-btn" data-check-prev>Previous</button>
+                  <button type="button" class="mini-btn" data-check-next>Next check</button>
+                </div>
               </div>
             </div>
+            <p class="check-footnote">
+              ResearchComb keeps bibliographic identity, link access, and claim support separate.
+              Claims can be <strong>supported</strong>, <strong>qualified</strong>, <strong>contradicted</strong>, <strong>unsupported</strong>, or <strong>unverified</strong>.
+              Supporting paper:
+              <a href="https://www.nature.com/articles/s41467-018-03793-w" target="_blank" rel="noreferrer">Nature Communications</a>.
+            </p>
           </div>
-          <p class="check-footnote">
-            ResearchComb keeps bibliographic identity, link access, and claim support separate.
-            Claims can be <strong>supported</strong>, <strong>qualified</strong>, <strong>contradicted</strong>, <strong>unsupported</strong>, or <strong>unverified</strong>.
-            Supporting paper:
-            <a href="https://www.nature.com/articles/s41467-018-03793-w" target="_blank" rel="noreferrer">Nature Communications</a>.
-          </p>
         </div>
       </div>
     </section>
@@ -254,7 +294,7 @@
               Confirm <strong>researchcomb</strong> and all eleven <strong>comb-*</strong> commands are available (plus deprecated aliases).
               Install skill folders side by side because focused skills use relative <code class="mono">../</code> links.
             </p>
-            <div class="prompt-box" style="margin:1rem 1.4rem 1.4rem;">
+            <div class="prompt-box">
               <div class="prompt-box-head">
                 <span>Install prompt</span>
                 <button type="button" class="copy-btn" data-copy="ask">Copy</button>
@@ -278,7 +318,7 @@ during installation.</pre>
             <p class="install-copy">
               Register the GitHub source and install the plugin. Start a new chat after installation.
             </p>
-            <div class="prompt-box" style="margin:1rem 1.4rem 1.4rem;">
+            <div class="prompt-box">
               <div class="prompt-box-head">
                 <span>Codex CLI</span>
                 <button type="button" class="copy-btn" data-copy="codex">Copy</button>
@@ -294,7 +334,7 @@ codex plugin add researchcomb@researchcomb</pre>
               Cursor and Claude Code use <code class="mono">.claude/skills/</code> (or Cursor’s <code class="mono">.cursor/skills/</code>); Antigravity paths are below.
               For a verifiable install, use the exact commit above.
             </p>
-            <table class="table-dark">
+            <table class="table-clean">
               <thead>
                 <tr>
                   <th>Scope</th>
@@ -498,6 +538,21 @@ codex plugin add researchcomb@researchcomb</pre>
         </div>
       </div>
     </section>
+
+    <section class="section cta-band" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="cta-panel" data-reveal>
+          <div>
+            <h2 id="cta-title">Pin <em style="font-family:var(--font-serif);font-style:italic;color:var(--gold);">v0.6.0</em> and start verifying.</h2>
+            <p>Install once, keep evidence IDs across every comb-* workflow, and leave limits visible.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="#install">Quick Install</a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/diaznakh/ResearchComb" target="_blank" rel="noreferrer">View on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -505,8 +560,8 @@ codex plugin add researchcomb@researchcomb</pre>
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <img src="assets/logo.png" width="36" height="36" alt="">
-            <span>ResearchComb</span>
+            <img src="assets/logo.png" width="32" height="32" alt="">
+            <span>Research<em>Comb</em></span>
           </div>
           <p>Find the paper. Follow the evidence. Free and open source under the MIT License.</p>
         </div>

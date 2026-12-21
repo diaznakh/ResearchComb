@@ -1,5 +1,6 @@
 (() => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const THEME_KEY = "rc-theme";
 
   const copyText = async (text, button) => {
     try {
@@ -18,8 +19,73 @@
     }
   };
 
+  /* Theme: light default, persist to localStorage */
+  const root = document.documentElement;
+  const themeToggle = document.querySelector("[data-theme-toggle]");
+
+  const applyTheme = (theme) => {
+    const dark = theme === "dark";
+    root.classList.toggle("dark", dark);
+    try {
+      localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+    } catch {
+      /* ignore */
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute(
+        "aria-label",
+        dark ? "Switch to light mode" : "Switch to dark mode"
+      );
+    }
+    const metaLight = document.querySelector('meta[name="theme-color"][media*="light"]');
+    const metaDark = document.querySelector('meta[name="theme-color"][media*="dark"]');
+    if (metaLight) metaLight.setAttribute("content", dark ? "#0f0f0e" : "#f7f6f2");
+    if (metaDark) metaDark.setAttribute("content", dark ? "#0f0f0e" : "#f7f6f2");
+  };
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      applyTheme(root.classList.contains("dark") ? "light" : "dark");
+    });
+    applyTheme(root.classList.contains("dark") ? "dark" : "light");
+  }
+
+  /* Header scroll state */
+  const header = document.querySelector("[data-site-header]");
+  const updateHeader = () => {
+    if (!header) return;
+    header.classList.toggle("is-scrolled", window.scrollY > 12);
+  };
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+
+  /* Mobile drawer */
+  const menuToggle = document.querySelector("[data-menu-toggle]");
+  const drawer = document.querySelector("[data-mobile-drawer]");
+
+  const setDrawer = (open) => {
+    if (!menuToggle || !drawer) return;
+    menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    drawer.classList.toggle("is-open", open);
+    drawer.setAttribute("aria-hidden", open ? "false" : "true");
+    document.body.classList.toggle("drawer-open", open);
+  };
+
+  if (menuToggle && drawer) {
+    menuToggle.addEventListener("click", () => {
+      setDrawer(menuToggle.getAttribute("aria-expanded") !== "true");
+    });
+    drawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setDrawer(false));
+    });
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setDrawer(false);
+    });
+  }
+
   /* Reveal on scroll */
-  const reveals = document.querySelectorAll("[data-reveal]");
+  const reveals = document.querySelectorAll("[data-reveal], .reveal");
   if (reduceMotion) {
     reveals.forEach((node) => node.classList.add("is-in"));
   } else if ("IntersectionObserver" in window) {
@@ -37,6 +103,13 @@
   } else {
     reveals.forEach((node) => node.classList.add("is-in"));
   }
+
+  /* Hero .reveal uses same class as data-reveal visibility */
+  document.querySelectorAll(".reveal").forEach((node) => {
+    if (!node.hasAttribute("data-reveal")) {
+      /* already covered above when selecting .reveal */
+    }
+  });
 
   /* Citation check demo — grounded in tests/fixtures/citation-draft.md + README */
   const CHECKS = [
