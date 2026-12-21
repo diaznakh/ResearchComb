@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · ResearchComb</title>
+  <meta name="theme-color" content="#0c0d0c">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/specular-button.css">
+  <link rel="stylesheet" href="/css/noise.css">
+  <script src="/js/specular-button.js" defer></script>
+  <script src="/js/noise.js" defer></script>
+  <style>
+    .error-page {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 48px 4vw;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .error-card {
+      width: min(560px, 100%);
+      text-align: left;
+    }
+    .error-card .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+    .error-card .brand img {
+      width: 36px;
+      height: 36px;
+    }
+    .error-card .code {
+      margin: 0 0 0.85rem;
+      color: var(--acid);
+      font: 0.72rem ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .error-card h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+    }
+    .error-card p {
+      margin: 0 0 1.75rem;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 34rem;
+    }
+    .error-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="error-page">
+    <div class="error-card">
+      <a class="brand" href="/">
+        <img src="/assets/logo.png" width="36" height="36" alt="">
+        <span>ResearchComb</span>
+      </a>
+      <p class="code">Error 404</p>
+      <h1>This page isn’t in the record.</h1>
+      <p>
+        The path you asked for doesn’t exist on this site. Head back to the product page
+        for workflows, install pins, and verified test notes.
+      </p>
+      <div class="error-actions">
+        <a
+          href="/"
+          data-specular-button
+          data-sb-size="cta"
+          data-sb-tint="#c9ff4a"
+          data-sb-tint-opacity="1"
+          data-sb-text="#0c0d0c"
+          data-sb-line="#c9ff4a"
+          data-sb-base="#55564f"
+          data-sb-radius="10"
+        >Back to ResearchComb</a>
+        <a class="ghost-button" href="https://github.com/diaznakh/ResearchComb" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

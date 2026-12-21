@@ -13,6 +13,10 @@ Entries below are taken from git history and the GitHub Releases for tags
 
 ### Added
 
+- Static product site under `docs/` for Cloudflare Pages (Build output directory:
+  `docs`), with dark ink/paper/acid UI, interactive citation-check and workflow
+  explorer demos grounded in README / fixtures / RESULTS, install host switcher
+  pinned to v0.5.23, `docs/_headers`, and dark `docs/404.html`.
 - Opt-in on-disk cache for `safe_fetch.py` (`--cache` / `RESEARCHCOMB_CACHE=1`), stored under
   `$XDG_CACHE_HOME/researchcomb` (or `~/.cache/researchcomb`; `%LOCALAPPDATA%\researchcomb` on
   Windows), keyed by the final validated URL after redirects, with a 24-hour TTL.

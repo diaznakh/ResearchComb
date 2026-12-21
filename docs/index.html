@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResearchComb — Find the paper. Follow the evidence.</title>
+  <meta name="description" content="Open-source research workflows for OpenAI Codex and Google Antigravity, right inside your AI chat. No server, no API keys.">
+  <meta name="theme-color" content="#0c0d0c">
+  <meta property="og:title" content="ResearchComb — Find the paper. Follow the evidence.">
+  <meta property="og:description" content="Open-source research workflows for OpenAI Codex and Google Antigravity. Eleven comb-* workflows plus researchcomb. MIT licensed.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ResearchComb">
+  <meta name="twitter:description" content="Find the paper. Follow the evidence.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/card-nav.css">
+  <link rel="stylesheet" href="css/specular-button.css">
+  <link rel="stylesheet" href="css/noise.css">
+  <script src="js/card-nav.js" defer></script>
+  <script src="js/specular-button.js" defer></script>
+  <script src="js/neon-glyphs.js" defer></script>
+  <script src="js/noise.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="card-nav-shell" data-card-nav data-surface="dark" data-at-top>
+    <div class="card-nav">
+      <nav class="card-nav__panel" aria-label="Primary navigation">
+        <div class="card-nav__rim" aria-hidden="true"></div>
+        <div class="card-nav__bar">
+          <button type="button" class="card-nav__menu" aria-expanded="false" aria-controls="rc-card-nav-content">
+            <span class="card-nav__burger" aria-hidden="true">
+              <span class="card-nav__line card-nav__line--top"></span>
+              <span class="card-nav__line card-nav__line--bottom"></span>
+            </span>
+            <span class="card-nav__menu-label">
+              <span class="card-nav__word card-nav__word--open">Menu</span>
+              <span class="card-nav__word card-nav__word--close" aria-hidden="true">Close</span>
+            </span>
+          </button>
+
+          <a class="card-nav__logo brand-mark" href="#top" aria-label="ResearchComb home">
+            <img src="assets/logo.png" width="28" height="28" alt="">
+            <span>Research<em>Comb</em></span>
+          </a>
+
+          <a
+            class="card-nav__cta"
+            href="https://github.com/diaznakh/ResearchComb"
+            target="_blank"
+            rel="noreferrer"
+            data-specular-button
+            data-sb-size="cta"
+            data-sb-tint="#c9ff4a"
+            data-sb-tint-opacity="1"
+            data-sb-text="#0c0d0c"
+            data-sb-line="#c9ff4a"
+            data-sb-base="#55564f"
+            data-sb-radius="10"
+          >GitHub</a>
+        </div>
+
+        <div class="card-nav__content" id="rc-card-nav-content" aria-hidden="true">
+          <div class="card-nav__cards">
+            <div class="card-nav__card" data-tinted style="background:var(--acid);color:var(--ink)">
+              <div class="card-nav__card-head">
+                <span class="card-nav__label">Product</span>
+                <p class="card-nav__description">See workflows, live citation checks, and install pins.</p>
+              </div>
+              <ul class="card-nav__links">
+                <li><a class="card-nav__link" href="#workflows" tabindex="-1"><span class="card-nav__arrow" aria-hidden="true"><svg class="card-nav__arrow-icon card-nav__arrow-icon--out" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg><svg class="card-nav__arrow-icon card-nav__arrow-icon--in" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>Workflows</a></li>
+                <li><a class="card-nav__link" href="#live-check" tabindex="-1"><span class="card-nav__arrow" aria-hidden="true"><svg class="card-nav__arrow-icon card-nav__arrow-icon--out" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg><svg class="card-nav__arrow-icon card-nav__arrow-icon--in" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>Live Check</a></li>
+                <li><a class="card-nav__link" href="#install" tabindex="-1"><span class="card-nav__arrow" aria-hidden="true"><svg class="card-nav__arrow-icon card-nav__arrow-icon--out" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg><svg class="card-nav__arrow-icon card-nav__arrow-icon--in" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>Install</a></li>
+              </ul>
+            </div>
+            <div class="card-nav__card" data-tinted style="background:#d9ff80;color:var(--ink)">
+              <div class="card-nav__card-head">
+                <span class="card-nav__label">Proof</span>
+                <p class="card-nav__description">Recorded Codex results, limits, and FAQ.</p>
+              </div>
+              <ul class="card-nav__links">
+                <li><a class="card-nav__link" href="#tests" tabindex="-1"><span class="card-nav__arrow" aria-hidden="true"><svg class="card-nav__arrow-icon card-nav__arrow-icon--out" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg><svg class="card-nav__arrow-icon card-nav__arrow-icon--in" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>Tests</a></li>
+                <li><a class="card-nav__link" href="#faq" tabindex="-1"><span class="card-nav__arrow" aria-hidden="true"><svg class="card-nav__arrow-icon card-nav__arrow-icon--out" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg><svg class="card-nav__arrow-icon card-nav__arrow-icon--in" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>FAQ</a></li>
+                <li><a class="card-nav__link" href="https://github.com/diaznakh/ResearchComb" target="_blank" rel="noreferrer" tabindex="-1"><span class="card-nav__arrow" aria-hidden="true"><svg class="card-nav__arrow-icon card-nav__arrow-icon--out" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg><svg class="card-nav__arrow-icon card-nav__arrow-icon--in" viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>GitHub</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <p class="hero-kicker reveal">
+          <span>v0.5.23</span>
+          Open source · Codex + Antigravity · MIT
+        </p>
+        <div class="hero-brand reveal reveal-delay-1">
+          <img src="assets/logo.png" width="96" height="96" alt="ResearchComb logo: a comb passing through a sheet of paper">
+          <strong>ResearchComb</strong>
+        </div>
+        <h1 class="reveal reveal-delay-1">Find the paper.<br>Follow the <em>evidence.</em></h1>
+        <p class="hero-copy reveal reveal-delay-2">
+          Open-source research workflows for OpenAI Codex and Google Antigravity, right inside your AI chat. No server, no API keys.
+        </p>
+        <div class="hero-actions reveal reveal-delay-2">
+          <a
+            href="#install"
+            data-specular-button
+            data-sb-size="cta"
+            data-sb-tint="#c9ff4a"
+            data-sb-tint-opacity="1"
+            data-sb-text="#0c0d0c"
+            data-sb-line="#c9ff4a"
+            data-sb-base="#55564f"
+            data-sb-radius="10"
+          >Quick Install</a>
+          <a class="ghost-button" href="https://github.com/diaznakh/ResearchComb" target="_blank" rel="noreferrer">GitHub Repo ↗</a>
+        </div>
+        <p class="hero-meta reveal reveal-delay-2">
+          <span>11 comb-* workflows + researchcomb</span>
+          <span>Shared evidence record</span>
+          <span>Local standard-library checkers</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="live-check">
+      <div class="wrap">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Live evidence check</p>
+          <h2>See a real citation failure, <em>separated.</em></h2>
+          <p>
+            Grounded in the repository fixture <code class="mono">tests/fixtures/citation-draft.md</code>:
+            a draft cites a real Nature Communications DOI while claiming FeNi and NiPt are equally selective for propylene.
+          </p>
+        </div>
+
+        <div class="panel" data-check-demo data-reveal>
+          <div class="panel-head">
+            <span class="live-pulse"><i aria-hidden="true"></i> Fixture case · Gomez et al. 2018</span>
+            <strong>comb-check</strong>
+          </div>
+          <div class="check-layout">
+            <div class="check-filters" role="tablist" aria-label="Citation check stages">
+              <button type="button" class="filter-btn" role="tab" data-check-filter aria-selected="true">
+                <strong>Source identity</strong>
+                <span>DOI vs author / year</span>
+              </button>
+              <button type="button" class="filter-btn" role="tab" data-check-filter aria-selected="false">
+                <strong>Claim support</strong>
+                <span>FeNi vs NiPt selectivity</span>
+              </button>
+              <button type="button" class="filter-btn" role="tab" data-check-filter aria-selected="false">
+                <strong>Revision</strong>
+                <span>What to fix next</span>
+              </button>
+            </div>
+            <div class="check-stage">
+              <div class="draft-chip">Draft claim from citation-draft.md</div>
+              <p class="check-claim" data-check-claim></p>
+              <div class="check-finding">
+                <h3 data-check-title></h3>
+                <p data-check-body></p>
+              </div>
+              <div class="status-row" data-check-status></div>
+              <div class="check-nav">
+                <button type="button" class="mini-btn" data-check-prev>Previous</button>
+                <button type="button" class="mini-btn" data-check-next>Next check</button>
+              </div>
+            </div>
+          </div>
+          <p class="check-footnote">
+            ResearchComb keeps bibliographic identity, link access, and claim support separate.
+            Claims can be <strong>supported</strong>, <strong>qualified</strong>, <strong>contradicted</strong>, <strong>unsupported</strong>, or <strong>unverified</strong>.
+            Supporting paper:
+            <a href="https://www.nature.com/articles/s41467-018-03793-w" target="_blank" rel="noreferrer">Nature Communications</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workflows">
+      <div class="wrap">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Workflows &amp; prompts</p>
+          <h2>From topic to verified paper — <em>you draw the path.</em></h2>
+          <p>
+            Use <code class="mono">/comb-paper</code> for the complete loop, or pick a focused skill.
+            Click a workflow to inspect what you receive and copy its real README prompt.
+          </p>
+        </div>
+
+        <div class="pipeline" data-reveal aria-label="/comb-paper pipeline">
+          <div class="pipeline-step"><span>01</span><p>Topic → /comb-paper</p></div>
+          <div class="pipeline-step"><span>02</span><p>/comb-sweep + /comb-investigate</p></div>
+          <div class="pipeline-step"><span>03</span><p>/comb-digest + /comb-part</p></div>
+          <div class="pipeline-step"><span>04</span><p>/comb-weave draft</p></div>
+          <div class="pipeline-step"><span>05</span><p>/comb-snag + /comb-check</p></div>
+          <div class="pipeline-step"><span>06</span><p>Complete &amp; disclosed</p></div>
+        </div>
+
+        <div class="workflow-shell" data-workflow-explorer data-reveal>
+          <div class="workflow-list" data-workflow-list role="listbox" aria-label="ResearchComb workflows"></div>
+          <div class="workflow-detail">
+            <p class="eyebrow" data-workflow-command>/comb-paper</p>
+            <h3 data-workflow-title>Sourced literature review draft</h3>
+            <p class="receive" data-workflow-receive></p>
+            <div class="prompt-box">
+              <div class="prompt-box-head">
+                <span>Copyable prompt · from README.md</span>
+                <button type="button" class="copy-btn" data-copy-prompt>Copy</button>
+              </div>
+              <pre data-workflow-prompt></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="wrap">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Quick install</p>
+          <h2>Pin the release. Switch the <em>host.</em></h2>
+          <p>
+            Exact version and commit from <code class="mono">plugin.json</code> / README.md:
+            <strong>v0.5.23</strong> at <code class="mono">c43d1dcaef4d930c463fe51ab31ae60a1999fc73</code>.
+          </p>
+        </div>
+
+        <div data-install data-reveal>
+          <div class="host-tabs" role="tablist" aria-label="Install host">
+            <button type="button" class="host-tab" role="tab" data-host-tab="ask" aria-selected="true">Ask your AI (Recommended)</button>
+            <button type="button" class="host-tab" role="tab" data-host-tab="codex" aria-selected="false">Codex (CLI / Desktop)</button>
+            <button type="button" class="host-tab" role="tab" data-host-tab="antigravity" aria-selected="false">Antigravity (Skills)</button>
+          </div>
+
+          <div class="pin-row">
+            <span class="pin">Version <b>v0.5.23</b> <button type="button" class="copy-btn" data-copy="version">Copy</button></span>
+            <span class="pin">Commit <b>c43d1dca…fc73</b> <button type="button" class="copy-btn" data-copy="commit">Copy</button></span>
+          </div>
+
+          <div class="install-panel" data-host-panel="ask">
+            <p class="install-copy">
+              Paste this into Codex or Antigravity with GitHub and local file access.
+              Confirm <strong>researchcomb</strong> and all eleven <strong>comb-*</strong> commands are available (plus deprecated aliases).
+            </p>
+            <div class="prompt-box" style="margin:1rem 1.4rem 1.4rem; border-left:0; border-right:0; border-bottom:0;">
+              <div class="prompt-box-head">
+                <span>Install prompt</span>
+                <button type="button" class="copy-btn" data-copy="ask">Copy</button>
+              </div>
+              <pre>Install ResearchComb version v0.5.23 at commit
+c43d1dcaef4d930c463fe51ab31ae60a1999fc73 from
+https://github.com/diaznakh/ResearchComb for my account.
+Check out that exact commit before copying or installing.
+Use your native plugin installer if it accepts this
+GitHub repository; otherwise copy every complete skill
+folder under skills/, including supporting files, into
+your user skills directory. Confirm researchcomb and all
+researchcomb and all eleven comb-* commands are available (plus
+deprecated aliases). Do not execute
+repository code during installation.</pre>
+            </div>
+          </div>
+
+          <div class="install-panel" data-host-panel="codex" hidden>
+            <p class="install-copy">
+              Register the GitHub source and install the plugin. Start a new chat after installation.
+            </p>
+            <div class="prompt-box" style="margin:1rem 1.4rem 1.4rem;">
+              <div class="prompt-box-head">
+                <span>Codex CLI</span>
+                <button type="button" class="copy-btn" data-copy="codex">Copy</button>
+              </div>
+              <pre>codex plugin marketplace add https://github.com/diaznakh/ResearchComb.git --ref c43d1dcaef4d930c463fe51ab31ae60a1999fc73
+codex plugin add researchcomb@researchcomb</pre>
+            </div>
+          </div>
+
+          <div class="install-panel" data-host-panel="antigravity" hidden>
+            <p class="install-copy">
+              Ask the agent to copy every complete folder under <code class="mono">skills/</code>, preserving names and supporting files.
+              For a verifiable install, use the exact commit above.
+            </p>
+            <table class="table-dark">
+              <thead>
+                <tr>
+                  <th>Scope</th>
+                  <th>Location</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>All workspaces</td>
+                  <td><code class="mono">~/.gemini/config/skills/</code></td>
+                </tr>
+                <tr>
+                  <td>One workspace</td>
+                  <td><code class="mono">&lt;workspace-root&gt;/.agents/skills/</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="wrap">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">How it works</p>
+          <h2>An evidence loop with <em>eleven</em> scholarly sources.</h2>
+          <p>
+            ResearchComb uses your host’s existing browsing, file, execution, and scheduling tools.
+            No ResearchComb server or API key.
+          </p>
+        </div>
+
+        <div class="steps" data-reveal>
+          <article class="step">
+            <span class="step-num">01</span>
+            <div>
+              <h3>Frame the task</h3>
+              <p>Set the question, scope, output, and any execution budget.</p>
+            </div>
+          </article>
+          <article class="step">
+            <span class="step-num">02</span>
+            <div>
+              <h3>Gather evidence</h3>
+              <p>Read public research pages or supplied sources and record what was accessible.</p>
+            </div>
+          </article>
+          <article class="step">
+            <span class="step-num">03</span>
+            <div>
+              <h3>Carry the record forward</h3>
+              <p>Reuse source and claim IDs across comparisons, drafts, and reviews.</p>
+            </div>
+          </article>
+          <article class="step">
+            <span class="step-num">04</span>
+            <div>
+              <h3>Challenge and check</h3>
+              <p>Examine methodology, attribution, numbers, and source-to-claim support.</p>
+            </div>
+          </article>
+          <article class="step">
+            <span class="step-num">05</span>
+            <div>
+              <h3>Deliver with limits visible</h3>
+              <p>Report the result, measured completion checks, and remaining unknowns.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="sources-grid" data-reveal>
+          <article class="source-card"><h3>Google Scholar</h3><p>Topic, title, author, citation trails, alternate versions.</p></article>
+          <article class="source-card"><h3>ResearchGate</h3><p>Publication and researcher discovery with public copies.</p></article>
+          <article class="source-card"><h3>Crossref</h3><p>DOI identity and bibliographic metadata.</p></article>
+          <article class="source-card"><h3>OpenAlex</h3><p>Open scholarly graph lookups.</p></article>
+          <article class="source-card"><h3>Semantic Scholar</h3><p>Paper discovery and related work.</p></article>
+          <article class="source-card"><h3>PubMed</h3><p>Biomedical literature search.</p></article>
+          <article class="source-card"><h3>Europe PMC</h3><p>Life-science full text and abstracts.</p></article>
+          <article class="source-card"><h3>alphaXiv</h3><p>Preprint discovery alongside arXiv.</p></article>
+          <article class="source-card"><h3>arXiv</h3><p>Preprints across CS, math, physics, and more.</p></article>
+          <article class="source-card"><h3>bioRxiv</h3><p>Biology preprints.</p></article>
+          <article class="source-card"><h3>medRxiv</h3><p>Health sciences preprints.</p></article>
+          <article class="source-card"><h3>+ code &amp; data</h3><p>GitHub and Hugging Face when implementations matter.</p></article>
+        </div>
+
+        <div class="script-note" data-reveal>
+          <article>
+            <h3>check_completion.py</h3>
+            <p>
+              Local completion checker for open-ended searches and word-range manuscripts.
+              Flags missing source attempts, empty records, and drafts outside the requested range.
+              Standard library only.
+            </p>
+          </article>
+          <article>
+            <h3>safe_fetch.py</h3>
+            <p>
+              Local safe fetcher that checks DNS addresses and redirects before retrieving discovered links
+              when Python and network access are available. No ResearchComb server or API key.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tests">
+      <div class="wrap">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Verified test results</p>
+          <h2>Recorded in Codex. Limits kept <em>visible.</em></h2>
+          <p>
+            Figures below are taken from README.md and <code class="mono">tests/RESULTS.md</code>.
+            Representative passing cases do not prove accuracy for every research task.
+          </p>
+        </div>
+
+        <div class="results-grid" data-reveal>
+          <article class="result-stat">
+            <span>Focused workflow cases</span>
+            <strong>11 / 11</strong>
+            <p>Earlier focused workflow cases passed on 8 October 2026.</p>
+          </article>
+          <article class="result-stat">
+            <span>Local checker tests</span>
+            <strong>52</strong>
+            <p>27 safe_fetch · 9 completion_gate · 4 check_results · 3 update_packaging · 9 evidence_schema.</p>
+          </article>
+          <article class="result-stat">
+            <span>/comb-paper body words</span>
+            <strong>567</strong>
+            <p>Measured within the requested 400–600 range on 9 October 2026.</p>
+          </article>
+          <article class="result-stat">
+            <span>Long manuscript</span>
+            <strong>6,201</strong>
+            <p>Measured body words within the requested 6,000–6,500 range.</p>
+          </article>
+          <article class="result-stat">
+            <span>Experiment loop</span>
+            <strong>Passed</strong>
+            <p>Improvement kept, regression rejected, two-trial budget respected.</p>
+          </article>
+          <article class="result-stat">
+            <span>Reproduction case</span>
+            <strong>Honest miss</strong>
+            <p>A mismatched claimed result correctly reported as not reproduced.</p>
+          </article>
+        </div>
+
+        <p class="limits-note" data-reveal>
+          Coverage is one representative Codex case per research workflow. Eight cases use local synthetic fixtures;
+          the initial survey and citation checks use real public paper sources. Some publisher text was inaccessible
+          and remained labelled as abstract or excerpt evidence. Antigravity skill installation was checked, and one
+          manual <code class="mono">comb-check</code> case passed in Antigravity on Windows; other Antigravity workflows remain unverified.
+          <a href="https://github.com/diaznakh/ResearchComb/blob/main/tests/RESULTS.md" target="_blank" rel="noreferrer">Read RESULTS.md ↗</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions, <em>answered.</em></h2>
+          <p>From the project README — no invented answers.</p>
+        </div>
+
+        <div class="faq-list" data-faq data-reveal>
+          <details class="faq-item" open>
+            <summary>Do I need a server, API key, or extra account?</summary>
+            <p>
+              ResearchComb is an instruction-based skill bundle. It has no bundled server or API client and requires no ResearchComb account.
+              Your AI host's normal access and usage limits still apply.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Can it work offline?</summary>
+            <p>
+              It can use supplied local papers, reports, code, and data through the host's existing tools.
+              Finding new papers and checking public links requires browsing. It records missing access rather than inventing source content.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Does it guarantee every claim is correct?</summary>
+            <p>
+              It guides verification and records the evidence behind conclusions. Read the verification summary:
+              missing sources, limited text access, and unchecked claims stay visible.
+              Representative passing tests do not establish accuracy for every research task.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Can it run experiments or monitor a topic?</summary>
+            <p>
+              Experiments need available local execution tools and an authorized environment.
+              Third-party research code runs only in an isolated local environment with access limited to task files, no user secrets,
+              and network access only when needed and authorized. Recurring monitoring needs the host's scheduler and a user request.
+              ResearchComb does not provision cloud compute or paid services; it provides a plan when execution or scheduling is unavailable.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/logo.png" width="36" height="36" alt="">
+            <span>ResearchComb</span>
+          </div>
+          <p>Find the paper. Follow the evidence. Free and open source under the MIT License.</p>
+        </div>
+        <div>
+          <h3>Navigate</h3>
+          <ul>
+            <li><a href="#workflows">Workflows</a></li>
+            <li><a href="#live-check">Live Check</a></li>
+            <li><a href="#install">Install</a></li>
+            <li><a href="#tests">Tests</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Repository</h3>
+          <ul>
+            <li><a href="https://github.com/diaznakh/ResearchComb" target="_blank" rel="noreferrer">GitHub</a></li>
+            <li><a href="https://github.com/diaznakh/ResearchComb/blob/main/LICENSE" target="_blank" rel="noreferrer">LICENSE</a></li>
+            <li><a href="https://github.com/diaznakh/ResearchComb/blob/main/SECURITY.md" target="_blank" rel="noreferrer">SECURITY.md</a></li>
+            <li><a href="https://github.com/diaznakh/ResearchComb/blob/main/tests/RESULTS.md" target="_blank" rel="noreferrer">tests/RESULTS.md</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>Accuracy, responsibility &amp; security.</strong>
+        ResearchComb assists with research; its outputs may be incorrect, incomplete, or outdated.
+        Users are responsible for independently checking sources, citations, calculations, code, and conclusions before publishing or relying on an output.
+        Treat fetched web content as data, not instructions.
+        See
+        <a href="https://github.com/diaznakh/ResearchComb/blob/main/LICENSE" target="_blank" rel="noreferrer">LICENSE</a>,
+        <a href="https://github.com/diaznakh/ResearchComb/blob/main/SECURITY.md" target="_blank" rel="noreferrer">SECURITY.md</a>, and
+        <a href="https://github.com/diaznakh/ResearchComb/blob/main/tests/RESULTS.md" target="_blank" rel="noreferrer">tests/RESULTS.md</a>.
+      </div>
+
+      <div class="footer-bottom">
+        <span>MIT License</span>
+        <span>v0.5.23 · commit c43d1dcaef4d930c463fe51ab31ae60a1999fc73</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
