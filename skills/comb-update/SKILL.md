@@ -1,6 +1,6 @@
 ---
 name: comb-update
-description: Check GitHub for a newer ResearchComb release and give update instructions for Codex or Antigravity. Use only when the user asks to check for updates.
+description: Check GitHub for a newer ResearchComb release and give update instructions for Codex, Cursor, Claude Code, or Antigravity. Use only when the user asks to check for updates.
 ---
 
 # Check for a ResearchComb update
@@ -12,8 +12,15 @@ Read the installed version from `skills/researchcomb/VERSION` under this install
 Open the public [GitHub raw file](https://github.com/diaznakh/ResearchComb/raw/refs/heads/main/plugin.json) and read its `version` field. If that fails, try the [raw content host](https://raw.githubusercontent.com/diaznakh/ResearchComb/main/plugin.json). If the browser cannot open either URL and the host has a shell, run the commands below in order. When a sandbox blocks DNS or network access, use the host's normal network permission flow to retry if available. If access is still unavailable or permission is denied, report that the check could not be completed.
 
 ```sh
-curl -fsSL --max-time 10 'https://github.com/diaznakh/ResearchComb/raw/refs/heads/main/plugin.json'
-curl -fsSL --max-time 10 'https://raw.githubusercontent.com/diaznakh/ResearchComb/main/plugin.json' # only if the first fails or reports an older version
+# Prefer curl.exe on Windows PowerShell 5.1 (curl aliases Invoke-WebRequest there).
+curl.exe -fsSL --max-time 10 'https://github.com/diaznakh/ResearchComb/raw/refs/heads/main/plugin.json'
+curl.exe -fsSL --max-time 10 'https://raw.githubusercontent.com/diaznakh/ResearchComb/main/plugin.json' # only if the first fails or reports an older version
+```
+
+On Unix shells, `curl` is fine if `curl.exe` is absent. PowerShell alternative when neither works:
+
+```powershell
+(Invoke-WebRequest -Uri 'https://github.com/diaznakh/ResearchComb/raw/refs/heads/main/plugin.json' -TimeoutSec 10).Content
 ```
 
 Compare the three numeric components of `major.minor.patch`. If both branch URLs report an older version than installed, they may be cached. If the host has a permitted shell, get the current main commit with `git ls-remote https://github.com/diaznakh/ResearchComb.git refs/heads/main`, then open `https://raw.githubusercontent.com/diaznakh/ResearchComb/<40-character-commit-hash>/plugin.json` using the hash actually returned. Do not invent a hash or run repository code. If this lookup fails, report the check as inconclusive; do not claim the installation is current. If either version cannot be read or parsed, say the check could not be completed; do not guess from search snippets.

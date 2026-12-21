@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from pathlib import Path, PosixPath
+from pathlib import Path
 from unittest.mock import patch
 
 
@@ -62,8 +62,11 @@ class SafeFetchTests(unittest.TestCase):
         ]:
             self.old_env[key] = safe_fetch.os.environ.pop(key, None)
         Connection.requests = []
-    
+        self.sleep_patcher = patch.object(safe_fetch.time, "sleep")
+        self.sleep_patcher.start()
+
     def tearDown(self):
+        self.sleep_patcher.stop()
         for key, value in self.old_env.items():
             if value is not None:
                 safe_fetch.os.environ[key] = value
@@ -139,11 +142,16 @@ class SafeFetchTests(unittest.TestCase):
                     Connection.responses = [Response(status)]
                     safe_fetch.fetch("https://paper.example.org/study", output, overwrite=True)
                     self.assertEqual(output.read_bytes(), b"paper")
-            for status in (204, 205, 400, 404, 500):
+            for status in (204, 205, 400, 404):
                 with self.subTest(status=status):
                     Connection.responses = [Response(status)]
                     with self.assertRaisesRegex(ValueError, f"HTTP {status}"):
                         safe_fetch.fetch("https://paper.example.org/study", output, overwrite=True)
+            Connection.responses = [Response(500)] * (safe_fetch.MAX_RETRIES + 1)
+            with self.assertRaisesRegex(ValueError, "HTTP 500"):
+                safe_fetch.fetch("https://paper.example.org/study", output, overwrite=True)
+            self.assertIn("Accept", Connection.requests[-1][2])
+            self.assertIn("github.com/diaznakh/ResearchComb", Connection.requests[-1][2]["User-Agent"])
     
     def test_redirect_stub_detected(self):
         with tempfile.TemporaryDirectory() as directory, \
@@ -413,7 +421,7 @@ class SafeFetchTests(unittest.TestCase):
     def test_errors_and_429_are_not_cached(self):
         with tempfile.TemporaryDirectory() as directory:
             failed, ok, cached = Path(directory) / "fail.pdf", Path(directory) / "ok.pdf", Path(directory) / "hit.pdf"
-            Connection.responses = [Response(429), Response(404)]
+            Connection.responses = [Response(429)] * (safe_fetch.MAX_RETRIES + 1) + [Response(404)]
             with self.assertRaisesRegex(ValueError, "HTTP 429"):
                 self._cached_fetch(directory, "https://paper.example.org/limited", failed, use_cache=True)
             with self.assertRaisesRegex(ValueError, "HTTP 404"):
@@ -487,12 +495,96 @@ class SafeFetchTests(unittest.TestCase):
         self.assertEqual(safe_fetch.cache_directory(), Path("/override/cache"))
         del safe_fetch.os.environ["RESEARCHCOMB_CACHE_DIR"]
         safe_fetch.os.environ["XDG_CACHE_HOME"] = "/xdg/cache"
-        self.assertEqual(safe_fetch.cache_directory(), Path("/xdg/cache") / "researchcomb")
-        del safe_fetch.os.environ["XDG_CACHE_HOME"]
-        self.assertEqual(safe_fetch.cache_directory(), Path.home() / ".cache" / "researchcomb")
-        safe_fetch.os.environ["LOCALAPPDATA"] = "/win/appdata"
-        with patch.object(safe_fetch, "Path", PosixPath), patch.object(safe_fetch.os, "name", "nt"):
-            self.assertEqual(safe_fetch.cache_directory(), PosixPath("/win/appdata") / "researchcomb")
+        with patch.object(safe_fetch, "_is_windows", return_value=False):
+            self.assertEqual(safe_fetch.cache_directory(), Path("/xdg/cache") / "researchcomb")
+            del safe_fetch.os.environ["XDG_CACHE_HOME"]
+            self.assertEqual(safe_fetch.cache_directory(), Path.home() / ".cache" / "researchcomb")
+        safe_fetch.os.environ["LOCALAPPDATA"] = "C:\\win\\appdata"
+        with patch.object(safe_fetch, "_is_windows", return_value=True):
+            self.assertEqual(safe_fetch.cache_directory(), Path("C:\\win\\appdata") / "researchcomb")
+
+    def test_retry_after_honoured_then_succeeds(self):
+        delays = []
+        with tempfile.TemporaryDirectory() as directory, \
+             patch.object(safe_fetch.socket, "getaddrinfo", return_value=[(socket.AF_INET, socket.SOCK_STREAM, 0, "", ("93.184.216.34", 443))]), \
+             patch.object(safe_fetch.socket, "create_connection"), \
+             patch.object(safe_fetch.http.client, "HTTPSConnection", Connection), \
+             patch.object(safe_fetch.time, "sleep", side_effect=lambda seconds: delays.append(seconds)):
+            output = Path(directory) / "paper.pdf"
+            Connection.responses = [
+                Response(429, headers={"Retry-After": "7"}),
+                Response(503, headers={"Retry-After": "2"}),
+                Response(body=b"recovered"),
+            ]
+            safe_fetch.fetch("https://paper.example.org/study", output)
+            self.assertEqual(output.read_bytes(), b"recovered")
+            self.assertEqual(delays, [7.0, 2.0])
+            self.assertEqual(len(Connection.requests), 3)
+
+    def test_address_fallback_on_dual_stack_failure(self):
+        ipv6 = (socket.AF_INET6, socket.SOCK_STREAM, 0, "", ("2606:2800:220:1:248:1893:25c8:1946", 443))
+        ipv4 = (socket.AF_INET, socket.SOCK_STREAM, 0, "", ("93.184.216.34", 443))
+        attempted = []
+
+        def create_connection(address, timeout=None, source_address=None):
+            attempted.append(address[0])
+            if address[0].startswith("2606:"):
+                raise OSError("network unreachable")
+            return None
+
+        with tempfile.TemporaryDirectory() as directory, \
+             patch.object(safe_fetch.socket, "getaddrinfo", return_value=[ipv4, ipv6]), \
+             patch.object(safe_fetch.socket, "create_connection", side_effect=create_connection), \
+             patch.object(safe_fetch.http.client, "HTTPSConnection", Connection):
+            output = Path(directory) / "paper.pdf"
+            Connection.responses = [Response(body=b"via-v4")]
+            safe_fetch.fetch("https://paper.example.org/study", output)
+            self.assertEqual(output.read_bytes(), b"via-v4")
+            self.assertEqual(attempted, ["2606:2800:220:1:248:1893:25c8:1946", "93.184.216.34"])
+
+    def test_cache_env_invalid_values_are_fail_safe(self):
+        safe_fetch.os.environ["RESEARCHCOMB_CACHE_TTL"] = "not-a-number"
+        self.assertEqual(safe_fetch.cache_ttl(), safe_fetch.DEFAULT_CACHE_TTL)
+        safe_fetch.os.environ["RESEARCHCOMB_CACHE_TTL"] = "-5"
+        self.assertEqual(safe_fetch.cache_ttl(), safe_fetch.DEFAULT_CACHE_TTL)
+        safe_fetch.os.environ["RESEARCHCOMB_CACHE_MAX_BYTES"] = "nope"
+        self.assertEqual(safe_fetch.cache_max_bytes(), safe_fetch.DEFAULT_CACHE_MAX_BYTES)
+        safe_fetch.os.environ["RESEARCHCOMB_CACHE_MAX_BYTES"] = "-1"
+        self.assertEqual(safe_fetch.cache_max_bytes(), safe_fetch.DEFAULT_CACHE_MAX_BYTES)
+
+    def test_evict_cache_removes_corrupt_and_orphaned_entries(self):
+        with tempfile.TemporaryDirectory() as directory:
+            cache = Path(directory)
+            good_meta = cache / "good.json"
+            good_body = cache / "good.bin"
+            good_meta.write_text('{"stored_at": 100}', encoding="utf-8")
+            good_body.write_bytes(b"keep")
+            bad_meta = cache / "bad.json"
+            bad_body = cache / "bad.bin"
+            bad_meta.write_text("{not-json", encoding="utf-8")
+            bad_body.write_bytes(b"junk")
+            orphan_meta = cache / "orphan.json"
+            orphan_meta.write_text('{"stored_at": 50}', encoding="utf-8")
+            orphan_bin = cache / "lonely.bin"
+            orphan_bin.write_bytes(b"orphan")
+            safe_fetch.evict_cache(cache, budget=1024)
+            self.assertTrue(good_meta.is_file())
+            self.assertTrue(good_body.is_file())
+            self.assertFalse(bad_meta.exists())
+            self.assertFalse(bad_body.exists())
+            self.assertFalse(orphan_meta.exists())
+            self.assertFalse(orphan_bin.exists())
+
+    def test_public_endpoint_returns_sorted_address_list(self):
+        infos = [
+            (socket.AF_INET, socket.SOCK_STREAM, 0, "", ("93.184.216.34", 443)),
+            (socket.AF_INET6, socket.SOCK_STREAM, 0, "", ("2606:2800:220:1:248:1893:25c8:1946", 443)),
+        ]
+        with patch.object(safe_fetch.socket, "getaddrinfo", return_value=infos):
+            parsed, addresses, port = safe_fetch.public_endpoint("https://paper.example.org/study")
+            self.assertEqual(parsed.hostname, "paper.example.org")
+            self.assertEqual(addresses, ["2606:2800:220:1:248:1893:25c8:1946", "93.184.216.34"])
+            self.assertEqual(port, 443)
 
 
 if __name__ == "__main__":

@@ -99,7 +99,7 @@
     <section class="hero" id="top">
       <div class="hero-inner">
         <p class="hero-kicker reveal">
-          <span>v0.5.23</span>
+          <span>v0.6.0</span>
           Open source · Codex + Antigravity · MIT
         </p>
         <div class="hero-brand reveal reveal-delay-1">
@@ -232,7 +232,7 @@
           <h2>Pin the release. Switch the <em>host.</em></h2>
           <p>
             Exact version and commit from <code class="mono">plugin.json</code> / README.md:
-            <strong>v0.5.23</strong> at <code class="mono">c43d1dcaef4d930c463fe51ab31ae60a1999fc73</code>.
+            <strong>v0.6.0</strong> at <code class="mono">faab1fa6f6a81fb6e13ba09517d39b4472b52a3a</code>.
           </p>
         </div>
 
@@ -244,31 +244,33 @@
           </div>
 
           <div class="pin-row">
-            <span class="pin">Version <b>v0.5.23</b> <button type="button" class="copy-btn" data-copy="version">Copy</button></span>
-            <span class="pin">Commit <b>c43d1dca…fc73</b> <button type="button" class="copy-btn" data-copy="commit">Copy</button></span>
+            <span class="pin">Version <b>v0.6.0</b> <button type="button" class="copy-btn" data-copy="version">Copy</button></span>
+            <span class="pin">Commit <b>faab1fa6…2a3a</b> <button type="button" class="copy-btn" data-copy="commit">Copy</button></span>
           </div>
 
           <div class="install-panel" data-host-panel="ask">
             <p class="install-copy">
-              Paste this into Codex or Antigravity with GitHub and local file access.
+              Paste this into Codex, Cursor, Claude Code, or Antigravity with GitHub and local file access.
               Confirm <strong>researchcomb</strong> and all eleven <strong>comb-*</strong> commands are available (plus deprecated aliases).
+              Install skill folders side by side because focused skills use relative <code class="mono">../</code> links.
             </p>
-            <div class="prompt-box" style="margin:1rem 1.4rem 1.4rem; border-left:0; border-right:0; border-bottom:0;">
+            <div class="prompt-box" style="margin:1rem 1.4rem 1.4rem;">
               <div class="prompt-box-head">
                 <span>Install prompt</span>
                 <button type="button" class="copy-btn" data-copy="ask">Copy</button>
               </div>
-              <pre>Install ResearchComb version v0.5.23 at commit
-c43d1dcaef4d930c463fe51ab31ae60a1999fc73 from
+              <pre>Install ResearchComb version v0.6.0 at commit
+faab1fa6f6a81fb6e13ba09517d39b4472b52a3a from
 https://github.com/diaznakh/ResearchComb for my account.
 Check out that exact commit before copying or installing.
 Use your native plugin installer if it accepts this
 GitHub repository; otherwise copy every complete skill
 folder under skills/, including supporting files, into
-your user skills directory. Confirm researchcomb and all
-researchcomb and all eleven comb-* commands are available (plus
-deprecated aliases). Do not execute
-repository code during installation.</pre>
+your user skills directory. Install skill folders side by
+side (relative ../ links between skills). Confirm
+researchcomb and all eleven comb-* commands are available
+(plus deprecated aliases). Do not execute repository code
+during installation.</pre>
             </div>
           </div>
 
@@ -281,14 +283,15 @@ repository code during installation.</pre>
                 <span>Codex CLI</span>
                 <button type="button" class="copy-btn" data-copy="codex">Copy</button>
               </div>
-              <pre>codex plugin marketplace add https://github.com/diaznakh/ResearchComb.git --ref c43d1dcaef4d930c463fe51ab31ae60a1999fc73
+              <pre>codex plugin marketplace add https://github.com/diaznakh/ResearchComb.git --ref faab1fa6f6a81fb6e13ba09517d39b4472b52a3a
 codex plugin add researchcomb@researchcomb</pre>
             </div>
           </div>
 
           <div class="install-panel" data-host-panel="antigravity" hidden>
             <p class="install-copy">
-              Ask the agent to copy every complete folder under <code class="mono">skills/</code>, preserving names and supporting files.
+              Ask the agent to copy every complete folder under <code class="mono">skills/</code>, preserving names and supporting files, folders side by side.
+              Cursor and Claude Code use <code class="mono">.claude/skills/</code> (or Cursor’s <code class="mono">.cursor/skills/</code>); Antigravity paths are below.
               For a verifiable install, use the exact commit above.
             </p>
             <table class="table-dark">
@@ -417,8 +420,8 @@ codex plugin add researchcomb@researchcomb</pre>
           </article>
           <article class="result-stat">
             <span>Local checker tests</span>
-            <strong>52</strong>
-            <p>27 safe_fetch · 9 completion_gate · 4 check_results · 3 update_packaging · 9 evidence_schema.</p>
+            <strong>64</strong>
+            <p>33 safe_fetch · 11 completion_gate · 4 check_results · 3 update_packaging · 10 evidence_schema · 4 docs_consistency.</p>
           </article>
           <article class="result-stat">
             <span>/comb-paper body words</span>
@@ -541,7 +544,7 @@ codex plugin add researchcomb@researchcomb</pre>
 
       <div class="footer-bottom">
         <span>MIT License</span>
-        <span>v0.5.23 · commit c43d1dcaef4d930c463fe51ab31ae60a1999fc73</span>
+        <span>v0.6.0 · commit faab1fa6f6a81fb6e13ba09517d39b4472b52a3a</span>
       </div>
     </div>
   </footer>

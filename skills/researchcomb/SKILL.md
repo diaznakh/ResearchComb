@@ -11,7 +11,7 @@ Read the [shared evidence record](references/evidence-record.md) when gathering 
 
 ## Select a workflow
 
-The package supports Codex and Antigravity and includes these focused skills. Use `comb-paper` to draft a sourced literature review from a research topic and `comb-weave` when the user already has evidence to write from. Use the matching available skill for an explicit workflow request; keep this general workflow for other tasks combining several stages. If asked for help or available commands, show the names and their purposes. Invocation syntax belongs to the host: slash commands in Antigravity and skill selection with `$` in Codex.
+The package supports Codex, Cursor, Claude Code, and Antigravity and includes these focused skills. Use `comb-paper` to draft a sourced literature review from a research topic and `comb-weave` when the user already has evidence to write from. Use the matching available skill for an explicit workflow request; keep this general workflow for other tasks combining several stages. If asked for help or available commands, show the names and their purposes. Invocation syntax belongs to the host: slash commands in Antigravity and skill selection with `$` in Codex.
 
 - `comb-check`: Verify that citations resolve correctly and claims match what the sources actually say.
 - `comb-cycle`: [Experimental] Test changes against a fixed evaluation set, keep what improves the target metric, and record the attempts.

@@ -38,8 +38,13 @@ def natural_sort_key(s):
     return [int(part) if part.isdigit() else part.lower() for part in re.split(r'(\d+)', s)]
 
 
+def read_text(path):
+    """Read text as UTF-8, tolerating a Windows BOM via utf-8-sig."""
+    return path.read_text(encoding="utf-8-sig")
+
+
 def check_search(path, paper_mode=False):
-    record = json.loads(path.read_text())
+    record = json.loads(read_text(path))
     if not isinstance(record, dict):
         raise ValueError("evidence record must be an object")
     searches = record.get("searches", [])
@@ -48,19 +53,26 @@ def check_search(path, paper_mode=False):
     by_source = {entry["source"]: entry for entry in searches}
     if len(by_source) != len(searches):
         raise ValueError("duplicate search source")
-    unavailable, inaccessible, searched = 0, 0, 0
+    unavailable, inaccessible, searched, out_of_scope = 0, 0, 0, 0
     required_sources = PAPER_SOURCES if paper_mode else BROAD_SOURCES
     for source, suffix in required_sources.items():
         entry = by_source.get(source)
         if not entry:
             raise ValueError(f"missing search attempt: {source}")
+        method = entry.get("method")
+        if method is not None and method != "api":
+            raise ValueError(f"{source}: method must be 'api' when present")
         direct = entry.get("direct", {})
-        if not isinstance(direct, dict) or direct.get("outcome") not in {"searched", "inaccessible", "unavailable"}:
+        if not isinstance(direct, dict) or direct.get("outcome") not in {"searched", "inaccessible", "unavailable", "out_of_scope"}:
             raise ValueError(f"{source}: record a valid direct outcome")
         if direct["outcome"] == "unavailable":
             if not isinstance(direct.get("reason"), str) or not direct["reason"].strip() or direct.get("url") is not None:
                 raise ValueError(f"{source}: unavailable browsing needs a reason and no attempted URL")
             unavailable += 1
+        elif direct["outcome"] == "out_of_scope":
+            if not isinstance(direct.get("reason"), str) or not direct["reason"].strip():
+                raise ValueError(f"{source}: out_of_scope needs a one-line reason")
+            out_of_scope += 1
         elif direct["outcome"] == "inaccessible":
             inaccessible += 1
         else:
@@ -71,11 +83,11 @@ def check_search(path, paper_mode=False):
             url = urlsplit(direct["url"])
             domain = suffix.removeprefix("site:").split("/", 1)[0]
             api_entry = API_DOMAINS.get(source)
-            
+
             valid = url.scheme in {"http", "https"} and url.hostname and (
                 url.hostname == domain or url.hostname.endswith("." + domain)
             )
-            
+
             if not valid and api_entry:
                 api_host, api_path = api_entry
                 host_match = url.hostname == api_host or url.hostname.endswith("." + api_host)
@@ -84,7 +96,7 @@ def check_search(path, paper_mode=False):
                 else:
                     path_match = True
                 valid = host_match and path_match
-            
+
             if not valid:
                 api_desc = f" or {api_entry[0]}{api_entry[1] or ''}" if api_entry else ""
                 raise ValueError(f"{source}: direct URL must belong to {domain}{api_desc}")
@@ -185,20 +197,20 @@ def check_search(path, paper_mode=False):
             for round_ in rounds
         ) or rounds[-1]["new_relevant"] != 0:
             raise ValueError("paper search needs a final search round with zero new relevant leads, or report partial")
+    scope_note = f", {out_of_scope} out_of_scope" if out_of_scope else ""
     return (
         f"PASS: recorded {searched} searched, {inaccessible} inaccessible, "
-        f"{unavailable} unavailable, fallbacks where needed, and {len(sources)} discovered paper(s)"
+        f"{unavailable} unavailable{scope_note}, fallbacks where needed, and {len(sources)} discovered paper(s)"
     )
 
 
 def check_manuscript(path, minimum, maximum):
     if minimum < 1 or maximum < minimum:
         raise ValueError("invalid word range")
-    count = body_word_count(path.read_text())
+    count = body_word_count(read_text(path))
     if not minimum <= count <= maximum:
         raise ValueError(f"{count} body words; requested {minimum}–{maximum}. Continue drafting or report partial with a concrete evidence/access gap")
     return f"PASS: {count} body words within {minimum}–{maximum}"
-
 
 def body_word_count(text):
     body = re.split(

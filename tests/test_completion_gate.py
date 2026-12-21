@@ -25,16 +25,90 @@ class CompletionGateTests(unittest.TestCase):
     def test_short_manuscript_fails_and_revised_body_passes(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "manuscript.md"
-            path.write_text("one two three\n## References\n" + "reference " * 100)
+            path.write_text("one two three\n## References\n" + "reference " * 100, encoding="utf-8")
             result = self.run_gate("manuscript", path, 5, 7)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("3 body words", result.stderr)
-            path.write_text("one two three four five six\n## References\n" + "reference " * 100)
+            path.write_text("one two three four five six\n## References\n" + "reference " * 100, encoding="utf-8")
             result = self.run_gate("manuscript", path, 5, 7)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("6 body words", result.stdout)
             self.assertNotEqual(self.run_gate("manuscript", path, 7, 9).returncode, 0)
             self.assertEqual(self.run_gate("manuscript", path, 6, 6).returncode, 0)
+
+    def test_utf8_sig_manuscript_and_evidence_with_non_ascii(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manuscript = Path(directory) / "manuscript.md"
+            text = "Müller–Lévy found that “quotes” work.\n## References\n" + "reference " * 100
+            manuscript.write_text(text, encoding="utf-8-sig")
+            result = self.run_gate("manuscript", manuscript, 5, 7)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("5 body words", result.stdout)
+
+            path = Path(directory) / "evidence.json"
+            searches = [
+                {"source": name, "direct": {"url": "https://" + suffix.removeprefix("site:").split("/", 1)[0] + "/search", "outcome": "searched"}}
+                for name, suffix in SOURCES.items()
+            ]
+            papers = [
+                {"id": f"S{i}", "title": f"Paper {i} — Müller", "url": f"https://example.org/paper/{i}"}
+                for i in range(5)
+            ]
+            path.write_text(json.dumps({"searches": searches, "sources": papers}, ensure_ascii=False), encoding="utf-8-sig")
+            result = self.run_gate("search", path)
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_out_of_scope_and_method_api_accepted(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "evidence.json"
+            names = ["PubMed", "Europe PMC", "alphaXiv", "arXiv", "bioRxiv", "medRxiv"]
+            suffixes = [
+                "site:pubmed.ncbi.nlm.nih.gov", "site:europepmc.org", "site:alphaxiv.org",
+                "site:arxiv.org", "site:biorxiv.org", "site:medrxiv.org",
+            ]
+            searches = []
+            for name, suffix in list(SOURCES.items()) + list(zip(names, suffixes)):
+                domain = suffix.removeprefix("site:").split("/", 1)[0]
+                if name == "bioRxiv":
+                    searches.append({
+                        "source": name,
+                        "direct": {
+                            "url": f"https://{domain}/",
+                            "outcome": "out_of_scope",
+                            "reason": "Physical chemistry topic; preprint server is a poor fit",
+                        },
+                    })
+                elif name == "Crossref":
+                    searches.append({
+                        "source": name,
+                        "method": "api",
+                        "direct": {"url": "https://api.crossref.org/works?query=test", "outcome": "searched"},
+                    })
+                else:
+                    searches.append({
+                        "source": name,
+                        "direct": {"url": f"https://{domain}/search", "outcome": "searched"},
+                    })
+            record = {
+                "searches": searches,
+                "sources": [{"id": f"S{i}", "title": f"Paper {i}", "url": f"https://example.org/paper/{i}"} for i in range(5)],
+                "citation_trails": [
+                    {"source_id": f"S{i}", "kind": kind, "outcome": "screened"}
+                    for i in range(5) for kind in ("references", "cited_by")
+                ],
+                "trail_leads": [{"title": "Paper 1", "status": "included", "source_id": "S1"}],
+                "search_rounds": [{"new_relevant": 0}],
+            }
+            path.write_text(json.dumps(record), encoding="utf-8")
+            result = self.run_gate("paper-search", path)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("out_of_scope", result.stdout)
+            record["searches"] = [dict(entry) for entry in searches]
+            for entry in record["searches"]:
+                if entry["source"] == "Crossref":
+                    entry["method"] = "browser"
+            path.write_text(json.dumps(record), encoding="utf-8")
+            self.assertIn("method must be", self.run_gate("paper-search", path).stderr)
 
     def test_missing_sources_and_fallback_fail(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -44,20 +118,20 @@ class CompletionGateTests(unittest.TestCase):
                 for name, suffix in SOURCES.items()
             ]
             papers = [{"id": f"S{i}", "title": f"Paper {i}", "url": f"https://example.org/paper/{i}"} for i in range(6)]
-            path.write_text(json.dumps({"searches": searches[:2], "sources": papers}))
+            path.write_text(json.dumps({"searches": searches[:2], "sources": papers}), encoding="utf-8")
             self.assertIn("missing search attempt", self.run_gate("search", path).stderr)
             searches[0]["direct"]["outcome"] = "inaccessible"
-            path.write_text(json.dumps({"searches": searches, "sources": papers}))
+            path.write_text(json.dumps({"searches": searches, "sources": papers}), encoding="utf-8")
             self.assertIn("fallback query", self.run_gate("search", path).stderr)
             searches[0]["fallback"] = {"query": "topic " + SOURCES["Google Scholar"], "outcome": "no results"}
-            path.write_text(json.dumps({"searches": searches, "sources": []}))
+            path.write_text(json.dumps({"searches": searches, "sources": []}), encoding="utf-8")
             self.assertIn("only 0 source(s)", self.run_gate("search", path).stderr)
-            path.write_text(json.dumps({"searches": searches, "sources": papers}))
+            path.write_text(json.dumps({"searches": searches, "sources": papers}), encoding="utf-8")
             result = self.run_gate("search", path)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("6 discovered paper(s)", result.stdout)
             searches[0]["direct"]["url"] = "https://example.org/search"
-            path.write_text(json.dumps({"searches": searches, "sources": papers}))
+            path.write_text(json.dumps({"searches": searches, "sources": papers}), encoding="utf-8")
             self.assertIn("direct URL must belong", self.run_gate("search", path).stderr)
 
     def test_paper_search_requires_all_indexes_and_screened_trails(self):
@@ -79,7 +153,7 @@ class CompletionGateTests(unittest.TestCase):
                 "search_rounds": [{"new_relevant": 1}, {"new_relevant": 0}],
             }
             def run():
-                path.write_text(json.dumps(record))
+                path.write_text(json.dumps(record), encoding="utf-8")
                 return self.run_gate("paper-search", path)
             self.assertEqual(run().returncode, 0, run().stderr)
             record["searches"] = searches[:-1]
@@ -113,7 +187,7 @@ class CompletionGateTests(unittest.TestCase):
                 {"source": "ResearchGate", "direct": {"outcome": "unavailable", "reason": "No browser"},
                  "fallback": {"query": "test site:researchgate.net/publication", "outcome": "results"}},
             ]
-            path.write_text(json.dumps({"searches": api_searches + site_searches, "sources": papers}))
+            path.write_text(json.dumps({"searches": api_searches + site_searches, "sources": papers}), encoding="utf-8")
             result = self.run_gate("search", path)
             self.assertEqual(result.returncode, 0, result.stderr)
     
@@ -150,7 +224,7 @@ class CompletionGateTests(unittest.TestCase):
                 for search in searches:
                     if search["source"] == "Europe PMC":
                         search["direct"] = {"url": f"https://www.ebi.ac.uk{bad_path}?query=test", "outcome": "searched"}
-                path.write_text(json.dumps(record))
+                path.write_text(json.dumps(record), encoding="utf-8")
                 result = self.run_gate("paper-search", path)
                 self.assertNotEqual(result.returncode, 0, f"Should reject {bad_path}")
                 self.assertIn("must belong to", result.stderr)
@@ -159,7 +233,7 @@ class CompletionGateTests(unittest.TestCase):
             for search in searches:
                 if search["source"] == "Europe PMC":
                     search["direct"] = {"url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=test", "outcome": "searched"}
-            path.write_text(json.dumps(record))
+            path.write_text(json.dumps(record), encoding="utf-8")
             result = self.run_gate("paper-search", path)
             self.assertEqual(result.returncode, 0, result.stderr)
 
@@ -168,13 +242,13 @@ class CompletionGateTests(unittest.TestCase):
             path = Path(directory) / "paper.md"
             for heading in ("## Sources", "## 8. Sources: ##", "## Bibliography", "## References", "## Works Cited"):
                 with self.subTest(heading=heading):
-                    path.write_text("one two three\n" + heading + "\n" + "reference " * 100)
+                    path.write_text("one two three\n" + heading + "\n" + "reference " * 100, encoding="utf-8")
                     self.assertIn("3 body words", self.run_gate("manuscript", path, 100, 110).stderr)
             text = "one two three\n## Sources of uncertainty\nmore evidence"
-            path.write_text(text)
+            path.write_text(text, encoding="utf-8")
             self.assertEqual(self.run_gate("manuscript", path, len(text.split()), len(text.split())).returncode, 0)
             table_text = "one two three | four | five\n| col | col |\n## References\nref"
-            path.write_text(table_text)
+            path.write_text(table_text, encoding="utf-8")
             result = self.run_gate("manuscript", path, 7, 7)
             self.assertEqual(result.returncode, 0, f"Table pipes should not count as words: {result.stderr}")
 
@@ -191,7 +265,7 @@ class CompletionGateTests(unittest.TestCase):
                 {"source": "ResearchGate", "direct": {"url": "https://researchgate.net/publication/search", "outcome": "searched"}},
             ]
             papers = [{"id": f"S{i}", "title": f"Paper {i}", "url": f"https://example.org/paper/{i}"} for i in range(6)]
-            path.write_text(json.dumps({"searches": searches, "sources": papers}))
+            path.write_text(json.dumps({"searches": searches, "sources": papers}), encoding="utf-8")
             result = self.run_gate("search", path)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("3 searched, 1 inaccessible, 1 unavailable", result.stdout)
@@ -206,7 +280,7 @@ class CompletionGateTests(unittest.TestCase):
             ]
             papers = [{"id": f"S{i}", "title": f"Paper {i}", "url": f"https://example.org/paper/{i}"} for i in range(5)]
             def run(entries=papers):
-                path.write_text(json.dumps({"searches": searches, "sources": entries}))
+                path.write_text(json.dumps({"searches": searches, "sources": entries}), encoding="utf-8")
                 return self.run_gate("search", path)
             result = run()
             self.assertEqual(result.returncode, 0, result.stderr)

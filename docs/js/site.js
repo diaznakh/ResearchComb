@@ -341,8 +341,8 @@ right step for this AI client and ask before installing it.`
   }
 
   /* Install host switcher — exact pins from README / plugin.json */
-  const VERSION = "v0.5.23";
-  const COMMIT = "c43d1dcaef4d930c463fe51ab31ae60a1999fc73";
+  const VERSION = "v0.6.0";
+  const COMMIT = "faab1fa6f6a81fb6e13ba09517d39b4472b52a3a";
   const ASK_PROMPT = `Install ResearchComb version ${VERSION} at commit
 ${COMMIT} from
 https://github.com/diaznakh/ResearchComb for my account.
@@ -350,10 +350,11 @@ Check out that exact commit before copying or installing.
 Use your native plugin installer if it accepts this
 GitHub repository; otherwise copy every complete skill
 folder under skills/, including supporting files, into
-your user skills directory. Confirm researchcomb and all
-researchcomb and all eleven comb-* commands are available (plus
-deprecated aliases). Do not execute
-repository code during installation.`;
+your user skills directory. Install skill folders side by
+side (relative ../ links between skills). Confirm
+researchcomb and all eleven comb-* commands are available
+(plus deprecated aliases). Do not execute repository code
+during installation.`;
 
   const CODEX_COMMANDS = `codex plugin marketplace add https://github.com/diaznakh/ResearchComb.git --ref ${COMMIT}
 codex plugin add researchcomb@researchcomb`;
