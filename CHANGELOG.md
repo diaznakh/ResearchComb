@@ -11,6 +11,13 @@ Entries below are taken from git history and the GitHub Releases for tags
 
 ## [Unreleased]
 
+### Added
+
+- Static product site under `docs/` for Cloudflare Pages (Build output directory:
+  `docs`), with dark ink/paper/acid UI, interactive citation-check and workflow
+  explorer demos grounded in README / fixtures / RESULTS, install host switcher
+  pinned to the current release, `docs/_headers`, and dark `docs/404.html`.
+
 ## [0.6.0] - 2026-12-21
 
 ### Added
