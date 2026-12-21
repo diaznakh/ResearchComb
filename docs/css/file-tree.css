@@ -1,0 +1,72 @@
+/* File Tree — expandable repository explorer. */
+.file-tree {
+  margin: 2rem 0 0;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--background);
+  padding: 14px 14px 12px;
+}
+html.dark .file-tree {
+  background: #141413;
+}
+.file-tree__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: var(--muted-foreground);
+  font: 0.62rem/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.file-tree__list,
+.file-tree__list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.file-tree__list ul { padding-left: 1.1rem; }
+.file-tree__item > button,
+.file-tree__file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 6px;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--foreground);
+  text-align: left;
+  font: 0.76rem/1.4 var(--font-mono);
+  cursor: default;
+}
+.file-tree__item > button {
+  cursor: pointer;
+}
+.file-tree__item > button:hover,
+.file-tree__item > button:focus-visible,
+.file-tree__file:hover {
+  color: var(--gold);
+  background: var(--gold-soft);
+  outline: none;
+}
+.file-tree__chev {
+  display: inline-grid;
+  place-items: center;
+  width: 1rem;
+  color: var(--muted-foreground);
+  transition: transform 140ms ease, color 140ms ease;
+}
+.file-tree__item.is-open > button .file-tree__chev { transform: rotate(90deg); color: var(--gold); }
+.file-tree__item > ul { display: none; }
+.file-tree__item.is-open > ul { display: block; }
+.file-tree__kind {
+  color: var(--muted-foreground);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@media (prefers-reduced-motion: reduce) {
+  .file-tree__chev { transition: none; }
+}

@@ -1,0 +1,74 @@
+/* Terminal Replay — scripted CLI playback window. */
+.terminal-replay {
+  margin: 2.2rem 0 0;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--background);
+  overflow: hidden;
+}
+.terminal-replay__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font: 0.62rem/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.terminal-replay__controls {
+  display: flex;
+  gap: 8px;
+}
+.terminal-replay__controls button {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--foreground);
+  font: 0.62rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.terminal-replay__controls button:hover,
+.terminal-replay__controls button:focus-visible {
+  border-color: var(--gold);
+  color: var(--gold);
+  outline: none;
+}
+.terminal-replay__body {
+  min-height: 220px;
+  max-height: 340px;
+  padding: 16px 16px 20px;
+  overflow: auto;
+  font: 0.78rem/1.55 var(--font-mono);
+  color: var(--foreground);
+  background: var(--background);
+  white-space: pre-wrap;
+}
+html.dark .terminal-replay,
+html.dark .terminal-replay__body {
+  background: #141413;
+}
+.terminal-replay__line { margin: 0 0 0.15rem; }
+.terminal-replay__prompt { color: var(--gold); }
+.terminal-replay__out { color: var(--muted-foreground); }
+.terminal-replay__cursor {
+  display: inline-block;
+  width: 0.55ch;
+  height: 1em;
+  margin-left: 1px;
+  background: var(--gold);
+  vertical-align: -2px;
+  animation: tr-blink 1s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .terminal-replay__cursor { animation: none; opacity: 1; }
+}
+@keyframes tr-blink {
+  50% { opacity: 0; }
+}

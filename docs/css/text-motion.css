@@ -1,0 +1,31 @@
+/* Text Motion — staggered headline reveal and count-up. */
+[data-text-reveal] .text-motion__unit {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(0.35em);
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--tm-i, 0) * 55ms);
+}
+
+[data-text-reveal].is-revealed .text-motion__unit {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+[data-count-up] {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-text-reveal] .text-motion__unit {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+}

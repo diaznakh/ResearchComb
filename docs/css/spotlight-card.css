@@ -1,0 +1,88 @@
+/* Spotlight Card — warm gold mouse spotlight on ResearchComb cards. */
+[data-spotlight-card] {
+  position: relative;
+  isolation: isolate;
+  --sc-x: 50%;
+  --sc-y: 50%;
+  --sc-size: 220px;
+  --sc-intensity: 1;
+  --sc-border: 0.55;
+  --sc-color: rgba(184, 132, 31, 0.08);
+  --sc-edge: rgba(184, 132, 31, 0.55);
+  overflow: hidden;
+}
+
+html.dark [data-spotlight-card] {
+  --sc-color: rgba(229, 184, 75, 0.11);
+  --sc-edge: rgba(229, 184, 75, 0.62);
+}
+
+[data-spotlight-card]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+  background: radial-gradient(
+    circle var(--sc-size) at var(--sc-x) var(--sc-y),
+    color-mix(in srgb, var(--sc-color) calc(var(--sc-intensity) * 100%), transparent),
+    transparent 70%
+  );
+}
+
+[data-spotlight-card]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    circle calc(var(--sc-size) * 0.85) at var(--sc-x) var(--sc-y),
+    color-mix(in srgb, var(--sc-edge) calc(var(--sc-border) * 100%), transparent),
+    transparent 72%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+[data-spotlight-card] > * {
+  position: relative;
+  z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-spotlight-card].is-spotlight-active::before,
+  [data-spotlight-card].is-spotlight-active::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-spotlight-card]::before,
+  [data-spotlight-card]::after {
+    display: none;
+  }
+}
+
+[data-spotlight-card][data-sc-theme="light"] {
+  --sc-color: rgba(184, 132, 31, 0.08);
+  --sc-edge: rgba(184, 132, 31, 0.5);
+}
+
+[data-spotlight-card][data-sc-theme="dark"],
+html.dark [data-spotlight-card][data-sc-theme="light"] {
+  --sc-color: rgba(229, 184, 75, 0.11);
+  --sc-edge: rgba(229, 184, 75, 0.62);
+}

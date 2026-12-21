@@ -1,0 +1,53 @@
+/* Sonner-style toasts — ivory/charcoal pill with gold border. */
+.sonner-host {
+  position: fixed;
+  z-index: 1200;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  pointer-events: none;
+  max-width: min(360px, calc(100vw - 32px));
+}
+.sonner-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid var(--gold-border, rgba(184, 132, 31, 0.3));
+  border-radius: 999px;
+  background: #f7f6f2;
+  color: #161614;
+  font: 0.72rem/1.35 var(--font-mono, "Geist Mono", ui-monospace, monospace);
+  letter-spacing: 0.04em;
+  box-shadow: 0 12px 28px -18px rgba(22, 22, 20, 0.28);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 180ms ease, transform 180ms ease;
+  pointer-events: auto;
+}
+html.dark .sonner-toast {
+  background: #0f0f0e;
+  color: #f3f1ec;
+  border-color: var(--gold-border, rgba(229, 184, 75, 0.3));
+  box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.7);
+}
+.sonner-toast.is-in {
+  opacity: 1;
+  transform: none;
+}
+.sonner-toast__dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold, #b8841f);
+}
+html.dark .sonner-toast__dot {
+  background: var(--gold, #e5b84b);
+}
+.sonner-toast__msg { margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .sonner-toast { transition: none; transform: none; }
+}
