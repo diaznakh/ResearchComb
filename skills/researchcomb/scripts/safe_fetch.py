@@ -224,9 +224,19 @@ def store_cache(url, body, status, cache_control):
         meta_tmp.unlink(missing_ok=True)
 
 
+def _close_quietly(handle):
+    if handle is None:
+        return
+    try:
+        handle.close()
+    except OSError:
+        pass
+
+
 def write_output(body, output, overwrite):
     output = Path(output)
     temp_path = None
+    destination = None
     created = False
     try:
         if overwrite:
@@ -238,10 +248,12 @@ def write_output(body, output, overwrite):
             created = True
         destination.write(body)
         destination.close()
+        destination = None
         if temp_path:
             Path(temp_path).replace(output)
             temp_path = None
     except BaseException:
+        _close_quietly(destination)
         if created:
             if temp_path and Path(temp_path).exists():
                 Path(temp_path).unlink()
@@ -397,6 +409,7 @@ def fetch(url, output, allow_private=False, overwrite=False, use_cache=None, no_
                 size = 0
                 body = b""
                 temp_path = None
+                destination = None
                 created = False
                 try:
                     if overwrite:
@@ -414,6 +427,7 @@ def fetch(url, output, allow_private=False, overwrite=False, use_cache=None, no_
                         body += chunk
                         destination.write(chunk)
                     destination.close()
+                    destination = None
 
                     if is_stub_or_challenge(body):
                         raise ValueError("received redirect stub or challenge page instead of content")
@@ -425,6 +439,7 @@ def fetch(url, output, allow_private=False, overwrite=False, use_cache=None, no_
                         store_cache(url, body, status, cache_control)
                     return url, size
                 except BaseException:
+                    _close_quietly(destination)
                     if created:
                         if temp_path and Path(temp_path).exists():
                             Path(temp_path).unlink()

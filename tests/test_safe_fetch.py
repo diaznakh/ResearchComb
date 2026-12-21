@@ -495,9 +495,10 @@ class SafeFetchTests(unittest.TestCase):
         self.assertEqual(safe_fetch.cache_directory(), Path("/override/cache"))
         del safe_fetch.os.environ["RESEARCHCOMB_CACHE_DIR"]
         safe_fetch.os.environ["XDG_CACHE_HOME"] = "/xdg/cache"
-        self.assertEqual(safe_fetch.cache_directory(), Path("/xdg/cache") / "researchcomb")
-        del safe_fetch.os.environ["XDG_CACHE_HOME"]
-        self.assertEqual(safe_fetch.cache_directory(), Path.home() / ".cache" / "researchcomb")
+        with patch.object(safe_fetch.os, "name", "posix"):
+            self.assertEqual(safe_fetch.cache_directory(), Path("/xdg/cache") / "researchcomb")
+            del safe_fetch.os.environ["XDG_CACHE_HOME"]
+            self.assertEqual(safe_fetch.cache_directory(), Path.home() / ".cache" / "researchcomb")
         safe_fetch.os.environ["LOCALAPPDATA"] = "/win/appdata"
         with patch.object(safe_fetch, "Path", PosixPath), patch.object(safe_fetch.os, "name", "nt"):
             self.assertEqual(safe_fetch.cache_directory(), PosixPath("/win/appdata") / "researchcomb")
