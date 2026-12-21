@@ -106,6 +106,10 @@ def cache_max_bytes():
     return value
 
 
+def _is_windows():
+    return os.name == "nt"
+
+
 def cache_directory():
     override = os.environ.get("RESEARCHCOMB_CACHE_DIR")
     if override:
@@ -113,7 +117,7 @@ def cache_directory():
     xdg = os.environ.get("XDG_CACHE_HOME")
     if xdg:
         return Path(xdg) / "researchcomb"
-    if os.name == "nt":
+    if _is_windows():
         local = os.environ.get("LOCALAPPDATA")
         return Path(local) / "researchcomb" if local else Path.home() / "AppData" / "Local" / "researchcomb"
     return Path.home() / ".cache" / "researchcomb"
