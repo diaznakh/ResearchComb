@@ -11,12 +11,14 @@ Entries below are taken from git history and the GitHub Releases for tags
 
 ## [Unreleased]
 
-### Added
+### Changed
 
-- Static product site under `docs/` for Cloudflare Pages (Build output directory:
-  `docs`), with dark ink/paper/acid UI, interactive citation-check and workflow
-  explorer demos grounded in README / fixtures / RESULTS, install host switcher
-  pinned to the current release, `docs/_headers`, and dark `docs/404.html`.
+- Redesigned the `docs/` product site to a HumanTouch-inspired warm ivory /
+  charcoal editorial theme with burnished gold accents, Newsreader + Geist
+  typography, light/dark toggle (light default), scroll-blur header, and a
+  matching `docs/404.html`. Removed unused neon/WebGL/noise/card-nav assets
+  while keeping the citation-check, workflow explorer, install tabs, FAQ, and
+  Cloudflare Pages `_headers` behavior.
 
 ## [0.6.0] - 2026-12-21
 
