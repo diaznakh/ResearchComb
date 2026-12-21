@@ -35,7 +35,7 @@ Paste this into Codex, Cursor, Claude Code, or Antigravity with GitHub and local
 
 ```text
 Install ResearchComb version v0.6.0 at commit
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa from
+faab1fa6f6a81fb6e13ba09517d39b4472b52a3a from
 https://github.com/diaznakh/ResearchComb for my account.
 Check out that exact commit before copying or installing.
 Use your native plugin installer if it accepts this
@@ -70,7 +70,7 @@ In **Codex**, type `$` and select a skill. In **Antigravity**, use its `/comb-*`
 Register the GitHub source and install the plugin:
 
 ```sh
-codex plugin marketplace add https://github.com/diaznakh/ResearchComb.git --ref aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+codex plugin marketplace add https://github.com/diaznakh/ResearchComb.git --ref faab1fa6f6a81fb6e13ba09517d39b4472b52a3a
 codex plugin add researchcomb@researchcomb
 ```
 
